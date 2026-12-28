@@ -310,6 +310,10 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="bl"><b>٢</b> كاشف البلاغة</button>
         <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="sh"><b>٣</b> مفتاح التشكيل</button>
         <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="qz"><b>٤</b> تحدي الهمزة</button>
+        <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="jz"><b>٥</b> الجذر والوزن</button>
+        <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="map"><b>٦</b> خريطة الجملة</button>
+        <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="bayt"><b>٧</b> بيت اليوم</button>
+        <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="fas"><b>٨</b> مفتاح الفصاحة</button>
       </div>
 
       <div class="mrb-panel on" data-lab="mu" role="tabpanel">
@@ -318,6 +322,10 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 11.5V6.8a1.8 1.8 0 0 1 3.6 0v3.9"/><path d="M12.6 10.4V5.9a1.8 1.8 0 0 1 3.6 0v4.6"/><path d="M16.2 11V8.2a1.8 1.8 0 0 1 3.6 0V15a6 6 0 0 1-6 6h-1.6a5 5 0 0 1-3.9-1.9L4.5 14a1.8 1.8 0 0 1 2.7-2.4l1.8 1.7"/></svg>
             دوس على أي كلمة في الجملة، الإعراب بيظهر تحت.
           </p>
+          <button class="mrb-say" type="button" data-mrb-say>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            اسمع الجملة
+          </button>
           <div class="mrb-picks" data-mu-picks></div>
           <div class="mrb-sentence" data-mu-sentence></div>
           <div class="mrb-out" data-mu-out></div>
@@ -369,6 +377,57 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           </div>
           <p class="mrb-quiz__fb" data-qz-fb></p>
           <div class="mrb-quiz__bar"><span data-qz-bar></span><button class="mrb-next" type="button" data-qz-next disabled>السؤال اللي بعده</button></div>
+        </div>
+      </div>
+
+      <div class="mrb-panel" data-lab="jz" role="tabpanel">
+        <div class="mrb-card" data-jz>
+          <p class="mrb-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            اختار كلمة، وشوف جذرها ووزنها ونوعها.
+          </p>
+          <div class="mrb-picks" data-jz-picks></div>
+          <div class="mrb-morph__word" data-jz-word></div>
+          <div class="mrb-morph__rows" data-jz-rows></div>
+        </div>
+      </div>
+
+      <div class="mrb-panel" data-lab="map" role="tabpanel">
+        <div class="mrb-card">
+          <p class="mrb-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4v6"/><path d="M6 20v-4h12v4"/><path d="M6 16v-3h12v3"/></svg>
+            الجملة بتتفرّع لركنين، وكل ركن لتفاصيله — الخريطة بتوضّح مين تابع لمين.
+          </p>
+          <p class="mrb-map__sent">الطَّالِبُ المُجْتَهِدُ يَنْجَحُ فِي الامْتِحَانِ.</p>
+          <div class="mrb-tree">
+            <div class="mrb-node"><b>الجملة</b><span>اسمية</span><i>مبتدأ + خبر</i></div>
+            <div class="mrb-branches">
+              <div class="mrb-node mrb-node--raf"><b>المبتدأ</b><span>الطَّالِبُ</span><i>مرفوع بالضمة</i><div class="mrb-leaf">نعت: المُجْتَهِدُ — مرفوع</div></div>
+              <div class="mrb-node mrb-node--raf"><b>الخبر</b><span>يَنْجَحُ فِي الامْتِحَانِ</span><i>جملة فعلية في محل رفع</i><div class="mrb-leaf">فاعل مستتر «هو» + جار ومجرور</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mrb-panel" data-lab="bayt" role="tabpanel">
+        <div class="mrb-card mrb-bayt">
+          <p class="mrb-hint" style="justify-content:center">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+            بيت شعر جديد كل يوم، ومعاه كلمة متعرّبة.
+          </p>
+          <p class="mrb-bayt__verse">بِقَدْرِ الكَدِّ تُكْتَسَبُ <em>المَعَالِي</em><br>وَمَنْ طَلَبَ العُلَا سَهِرَ اللَّيَالِي</p>
+          <p class="mrb-bayt__mean">المعنى: المعالي مش بتتبعت، بتتكسب على قد التعب. واللي عايز يطلع فوق، لازم يسهر ويجتهد.</p>
+          <div class="mrb-bayt__irab"><b>المَعَالِي</b><span>نائب فاعل مرفوع، وعلامة رفعه الضمة المقدرة على الياء (اسم منقوص)، لأن «تُكتسب» فعل مبني للمجهول.</span></div>
+        </div>
+      </div>
+
+      <div class="mrb-panel" data-lab="fas" role="tabpanel">
+        <div class="mrb-card" data-fas>
+          <p class="mrb-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg>
+            دوس على أي جملة عامية، تشوف مقابلها بالفصحى.
+          </p>
+          <div class="mrb-flip" data-fas-list></div>
         </div>
       </div>
     </div>
@@ -674,6 +733,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
 <div id="toast" class="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/demo-backend.js"></script>
 <script src="app.js?v=20261227f"></script>
 <script>
 /* ---------- تحسينات الصفحة الرئيسية فقط (مفيش لمس لمنطق app.js) ---------- */

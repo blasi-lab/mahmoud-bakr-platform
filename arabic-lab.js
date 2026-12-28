@@ -262,4 +262,88 @@
     });
     load();
   }
+
+  /* ---------- 5) الجذر والوزن ---------- */
+  var MORPH = [
+    { w: "اسْتَخْرَجَ", root: "خ ر ج", wazn: "اسْتَفْعَلَ", kind: "فعل", mean: "طلب إن الحاجة تطلع من مكانها" },
+    { w: "مُعَلِّم", root: "ع ل م", wazn: "مُفَعِّل", kind: "اسم فاعل", mean: "اللي بيعلّم غيره" },
+    { w: "مَكْتَبَة", root: "ك ت ب", wazn: "مَفْعِلَة", kind: "اسم مكان", mean: "المكان اللي فيه الكتب" },
+    { w: "اسْتِغْفَار", root: "غ ف ر", wazn: "اسْتِفْعَال", kind: "مصدر", mean: "طلب المغفرة" },
+    { w: "مُجْتَهِد", root: "ج ه د", wazn: "مُفْتَعِل", kind: "اسم فاعل", mean: "اللي بيبذل مجهوده" },
+    { w: "تَعَاوُن", root: "ع و ن", wazn: "تَفَاعُل", kind: "مصدر", mean: "مساعدة متبادلة بين طرفين" },
+    { w: "انْطَلَقَ", root: "ط ل ق", wazn: "انْفَعَلَ", kind: "فعل", mean: "بدأ يتحرك بسرعة" },
+    { w: "مِفْتَاح", root: "ف ت ح", wazn: "مِفْعَال", kind: "اسم آلة", mean: "الأداة اللي بتفتح" }
+  ];
+
+  var jz = root.querySelector("[data-jz]");
+  if (jz) {
+    var jp = jz.querySelector("[data-jz-picks]");
+    var jw = jz.querySelector("[data-jz-word]");
+    var jr = jz.querySelector("[data-jz-rows]");
+    function showJz(m) {
+      jw.textContent = m.w;
+      jr.innerHTML = "";
+      [["الجذر", m.root], ["الوزن", m.wazn], ["نوع الكلمة", m.kind], ["معناها", m.mean]].forEach(function (row) {
+        var d = document.createElement("div");
+        d.className = "mrb-morph__row";
+        var a = document.createElement("span"); a.textContent = row[0];
+        var b = document.createElement("b"); b.textContent = row[1];
+        d.appendChild(a); d.appendChild(b); jr.appendChild(d);
+      });
+    }
+    MORPH.forEach(function (m, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mrb-pick" + (i === 0 ? " on" : "");
+      b.textContent = m.w;
+      b.addEventListener("click", function () {
+        [].slice.call(jp.children).forEach(function (c) { c.classList.toggle("on", c === b); });
+        showJz(m);
+      });
+      jp.appendChild(b);
+    });
+    showJz(MORPH[0]);
+  }
+
+  /* ---------- اسمع الجملة ---------- */
+  var sayBtn = root.querySelector("[data-mrb-say]");
+  if (sayBtn) {
+    sayBtn.addEventListener("click", function () {
+      if (!window.speechSynthesis) return;
+      var sent = mu ? [].slice.call(mu.querySelectorAll(".mrb-word")).map(function (w) { return w.textContent; }).join(" ") : "";
+      if (!sent) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(sent);
+      u.lang = "ar-EG";
+      u.rate = 0.75;
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  /* ---------- 8) مفتاح الفصاحة ---------- */
+  var FAS = [
+    { am: "مش عارف", ar: "لا أعلم" },
+    { am: "عايز أذاكر", ar: "أريد أن أدرس" },
+    { am: "دلوقتي", ar: "الآن" },
+    { am: "كده صح", ar: "هكذا صحيح" },
+    { am: "ليه مشيت؟", ar: "لماذا ذهبت؟" },
+    { am: "الكتاب بتاعي", ar: "الكتاب ملكي / كتابي" }
+  ];
+  var fas = root.querySelector("[data-fas]");
+  if (fas) {
+    var list = fas.querySelector("[data-fas-list]");
+    FAS.forEach(function (f) {
+      var row = document.createElement("div");
+      row.className = "mrb-flip__row";
+      row.innerHTML = '<div class="mrb-flip__am"></div><div class="mrb-flip__arrow">←</div><div class="mrb-flip__ar"></div><button type="button">شوف الفصحى</button>';
+      row.querySelector(".mrb-flip__am").textContent = f.am;
+      row.querySelector(".mrb-flip__ar").textContent = f.ar;
+      var btn = row.querySelector("button");
+      btn.addEventListener("click", function () {
+        row.classList.toggle("on");
+        btn.textContent = row.classList.contains("on") ? "اقفل" : "شوف الفصحى";
+      });
+      list.appendChild(row);
+    });
+  }
 })();
