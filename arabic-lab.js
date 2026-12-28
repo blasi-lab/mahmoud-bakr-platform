@@ -1,6 +1,6 @@
 /* ============================================================
-   arabic-lab.js — «مختبر اللغة»: أربع أدوات متعمولة للعربي بس
-   المُعرِب · كاشف البلاغة · مفتاح التشكيل · تحدي الهمزة
+   arabic-lab.js — «مختبر اللغة»: عشر أدوات متعمولة للعربي بس
+   المُعرِب · البلاغة · التشكيل · الهمزة · الجذر · الخريطة · بيت اليوم · الفصاحة · الترتيب · التصريف
    كله من غير أي مكتبة ومن غير سيرفر.
    ============================================================ */
 (function () {
@@ -369,5 +369,164 @@
       });
       list.appendChild(row);
     });
+  }
+
+  /* ---------- 9) رتّب الجملة ---------- */
+  var ORD = [
+    { words: ["كَتَبَ", "الطَّالِبُ", "الدَّرْسَ", "بِإِتْقَانٍ"],
+      note: "الفعل أولًا، وبعده الفاعل المرفوع، وبعده المفعول المنصوب. الترتيب هو اللي بيقول مين بيعمل ومين بيتعمل عليه." },
+    { words: ["إِنَّ", "العِلْمَ", "نُورٌ", "يُضِيءُ", "الطَّرِيقَ"],
+      note: "«إنَّ» وأخواتها: اسمها منصوب جايّ بعدها مباشرة، وخبرها مرفوع، وبعده جملة تكمّل المعنى." },
+    { words: ["كانَ", "الجَوُّ", "جَمِيلًا", "أَمْسِ"],
+      note: "«كان» ترفع الاسم وتنصب الخبر، والظرف «أمسِ» بيقفل الجملة." },
+    { words: ["لَمْ", "يَذْهَبْ", "مُحَمَّدٌ", "إِلَى", "المَدْرَسَةِ"],
+      note: "«لم» حرف جزم بيلزق في الفعل، والفاعل بعد الفعل المجزوم، والجار والمجرور في الآخر." },
+    { words: ["ما", "نَجَحَ", "إِلَّا", "المُجْتَهِدُ"],
+      note: "النفي والحصر: «ما» وبعدها الفعل وبعدها «إلا» والمحصور فاعل مرفوع. لو قدّمت «إلا» الجملة بتتلخبط." }
+  ];
+  var ordBox = root.querySelector("[data-ord]");
+  if (ordBox) {
+    var ordBuild = ordBox.querySelector("[data-ord-build]");
+    var ordPool = ordBox.querySelector("[data-ord-pool]");
+    var ordMsg = ordBox.querySelector("[data-ord-msg]");
+    var ordIdx = 0, ordPicked = [], ordDone = false;
+
+    function ordShuffle(a) {
+      var b = a.slice();
+      for (var k = b.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = b[k]; b[k] = b[j]; b[j] = t; }
+      return b;
+    }
+    function ordRender() {
+      var item = ORD[ordIdx];
+      ordBuild.innerHTML = "";
+      ordPool.innerHTML = "";
+      ordMsg.className = "mrb-ord__msg";
+      ordMsg.textContent = "";
+      ordDone = false;
+      var pool = ordShuffle(item.words.map(function (w, i) { return { w: w, i: i }; }));
+      if (item.words.length > 1 && pool.map(function (p) { return p.i; }).join() === item.words.map(function (_, i) { return i; }).join()) {
+        pool.push(pool.shift());
+      }
+      ordPicked = [];
+      pool.forEach(function (p) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mrb-ord__chip";
+        b.textContent = p.w;
+        b.dataset.i = p.i;
+        b.addEventListener("click", function () { ordTake(b); });
+        ordPool.appendChild(b);
+      });
+    }
+    function ordTake(btn) {
+      if (ordDone || btn.parentNode === ordBuild) return;
+      btn.classList.remove("ok", "no");
+      ordBuild.appendChild(btn);
+      ordPicked.push(+btn.dataset.i);
+      if (ordPicked.length === ORD[ordIdx].words.length) ordCheck();
+    }
+    function ordCheck() {
+      ordDone = true;
+      var item = ORD[ordIdx];
+      var right = ordPicked.join() === item.words.map(function (_, i) { return i; }).join();
+      var chips = [].slice.call(ordBuild.children);
+      chips.forEach(function (c) { c.classList.add(right ? "ok" : "no"); });
+      if (right) {
+        ordMsg.className = "mrb-ord__msg ok";
+        ordMsg.textContent = "تمام — الترتيب صح. " + item.note;
+      } else {
+        ordMsg.className = "mrb-ord__msg no";
+        ordMsg.textContent = "الترتيب مش مظبوط. الصح: " + item.words.join(" ") + " — " + item.note;
+      }
+    }
+    ordBox.querySelector("[data-ord-reset]").addEventListener("click", function () {
+      [].slice.call(ordBuild.children).forEach(function (c) { c.classList.remove("ok", "no"); ordPool.appendChild(c); });
+      ordPicked = []; ordDone = false;
+      ordMsg.className = "mrb-ord__msg"; ordMsg.textContent = "";
+    });
+    ordBox.querySelector("[data-ord-next]").addEventListener("click", function () {
+      ordIdx = (ordIdx + 1) % ORD.length;
+      ordRender();
+    });
+    ordRender();
+  }
+
+  /* ---------- 10) مصرّف الأفعال ---------- */
+  var SRF_PRON = ["أنا", "نحن", "أنتَ", "أنتِ", "أنتما", "أنتم", "أنتنَّ", "هو", "هي", "هما", "هم", "هنَّ"];
+  var SRF = {
+    "كتب": {
+      past: ["كَتَبْتُ", "كَتَبْنَا", "كَتَبْتَ", "كَتَبْتِ", "كَتَبْتُمَا", "كَتَبْتُمْ", "كَتَبْتُنَّ", "كَتَبَ", "كَتَبَتْ", "كَتَبَا", "كَتَبُوا", "كَتَبْنَ"],
+      pres: ["أَكْتُبُ", "نَكْتُبُ", "تَكْتُبُ", "تَكْتُبِينَ", "تَكْتُبَانِ", "تَكْتُبُونَ", "تَكْتُبْنَ", "يَكْتُبُ", "تَكْتُبُ", "يَكْتُبَانِ", "يَكْتُبُونَ", "يَكْتُبْنَ"],
+      imp: ["", "", "اكْتُبْ", "اكْتُبِي", "اكْتُبَا", "اكْتُبُوا", "اكْتُبْنَ", "", "", "", "", ""],
+      kind: "فعل صحيح سالم، ماضيه مبني على الفتح"
+    },
+    "ذهب": {
+      past: ["ذَهَبْتُ", "ذَهَبْنَا", "ذَهَبْتَ", "ذَهَبْتِ", "ذَهَبْتُمَا", "ذَهَبْتُمْ", "ذَهَبْتُنَّ", "ذَهَبَ", "ذَهَبَتْ", "ذَهَبَا", "ذَهَبُوا", "ذَهَبْنَ"],
+      pres: ["أَذْهَبُ", "نَذْهَبُ", "تَذْهَبُ", "تَذْهَبِينَ", "تَذْهَبَانِ", "تَذْهَبُونَ", "تَذْهَبْنَ", "يَذْهَبُ", "تَذْهَبُ", "يَذْهَبَانِ", "يَذْهَبُونَ", "يَذْهَبْنَ"],
+      imp: ["", "", "اذْهَبْ", "اذْهَبِي", "اذْهَبَا", "اذْهَبُوا", "اذْهَبْنَ", "", "", "", "", ""],
+      kind: "فعل صحيح سالم، وعينه مفتوحة في الماضي والمضارع"
+    },
+    "سمع": {
+      past: ["سَمِعْتُ", "سَمِعْنَا", "سَمِعْتَ", "سَمِعْتِ", "سَمِعْتُمَا", "سَمِعْتُمْ", "سَمِعْتُنَّ", "سَمِعَ", "سَمِعَتْ", "سَمِعَا", "سَمِعُوا", "سَمِعْنَ"],
+      pres: ["أَسْمَعُ", "نَسْمَعُ", "تَسْمَعُ", "تَسْمَعِينَ", "تَسْمَعَانِ", "تَسْمَعُونَ", "تَسْمَعْنَ", "يَسْمَعُ", "تَسْمَعُ", "يَسْمَعَانِ", "يَسْمَعُونَ", "يَسْمَعْنَ"],
+      imp: ["", "", "اسْمَعْ", "اسْمَعِي", "اسْمَعَا", "اسْمَعُوا", "اسْمَعْنَ", "", "", "", "", ""],
+      kind: "فعل صحيح سالم مكسور العين في الماضي"
+    }
+  };
+  var SRF_TENSE = [
+    { k: "past", label: "ماضي", note: "الماضي فعل مبني: الضمة بتظهر في «كتبتُ»، والسكون مع تاء الفاعل، والفتح مع «هو»." },
+    { k: "pres", label: "مضارع", note: "المضارع مرفوع ما لم يُسبق بناصب أو جازم: الضمة للواحد، و«ان» للمثنى، و«ون» للجمع، و«ين» للمخاطبة." },
+    { k: "imp", label: "أمر", note: "الأمر بيتبناه المخاطب بس، وبيتبني على السكون، وبياخد حرف مدّ: «ا» للمفرد، «ي» للمؤنث، «وا» للجمع، «ن» للنساء." }
+  ];
+  var srfBox = root.querySelector("[data-srf]");
+  if (srfBox) {
+    var srfVerbs = srfBox.querySelector("[data-srf-verbs]");
+    var srfTense = srfBox.querySelector("[data-srf-tense]");
+    var srfRows = srfBox.querySelector("[data-srf-rows]");
+    var srfNote = srfBox.querySelector("[data-srf-note]");
+    var srfVerb = "كتب", srfT = "pres";
+
+    function srfDraw() {
+      var v = SRF[srfVerb];
+      var tense = srfT;
+      srfRows.innerHTML = "";
+      v[tense].forEach(function (form, i) {
+        var pro = document.createElement("div");
+        pro.className = "mrb-srf__pro";
+        pro.textContent = SRF_PRON[i];
+        var f = document.createElement("div");
+        f.className = "mrb-srf__form" + (form ? "" : " empty");
+        f.textContent = form || "—";
+        srfRows.appendChild(pro);
+        srfRows.appendChild(f);
+      });
+      var t = SRF_TENSE.filter(function (x) { return x.k === tense; })[0];
+      srfNote.textContent = "«" + srfVerb + "» " + v.kind + ". " + t.note;
+    }
+    Object.keys(SRF).forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mrb-pick" + (name === srfVerb ? " on" : "");
+      b.textContent = name;
+      b.addEventListener("click", function () {
+        srfVerb = name;
+        [].slice.call(srfVerbs.children).forEach(function (c) { c.classList.toggle("on", c === b); });
+        srfDraw();
+      });
+      srfVerbs.appendChild(b);
+    });
+    SRF_TENSE.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mrb-pick" + (t.k === srfT ? " on" : "");
+      b.textContent = t.label;
+      b.addEventListener("click", function () {
+        srfT = t.k;
+        [].slice.call(srfTense.children).forEach(function (c) { c.classList.toggle("on", c === b); });
+        srfDraw();
+      });
+      srfTense.appendChild(b);
+    });
+    srfDraw();
   }
 })();

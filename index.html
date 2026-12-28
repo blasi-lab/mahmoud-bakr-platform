@@ -304,7 +304,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       <div class="mrb-head" data-reveal>
         <span class="mrb-eyebrow"><i></i>مختبر اللغة</span>
         <h2 id="mrb-title">أدوات متعمولة <em>للعربي بس</em></h2>
-        <p>مش صور ولا كلام — دوس وجرّب. أربع أدوات بتخلّي القاعدة قدامك، زي ما بتتشرح على السبورة.</p>
+        <p>مش صور ولا كلام — دوس وجرّب. عشر أدوات بتخلّي القاعدة قدامك، زي ما بتتشرح على السبورة.</p>
       </div>
 
       <div class="mrb-tabs" role="tablist" aria-label="أدوات مختبر اللغة">
@@ -316,6 +316,8 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="map"><b>٦</b> خريطة الجملة</button>
         <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="bayt"><b>٧</b> بيت اليوم</button>
         <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="fas"><b>٨</b> مفتاح الفصاحة</button>
+        <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="ord"><b>٩</b> رتّب الجملة</button>
+        <button class="mrb-tab" type="button" role="tab" aria-selected="false" data-lab="srf"><b>١٠</b> مصرّف الأفعال</button>
       </div>
 
       <div class="mrb-panel on" data-lab="mu" role="tabpanel">
@@ -432,6 +434,35 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           <div class="mrb-flip" data-fas-list></div>
         </div>
       </div>
+      <div class="mrb-panel" data-lab="ord" role="tabpanel">
+        <div class="mrb-card" data-ord>
+          <p class="mrb-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h10M4 14h7"/><path d="M17 6l3 3-3 3"/><path d="M20 9H9"/></svg>
+            الجملة مبعترة — دوس على الكلمات بالترتيب الصح، والترتيب بيقولك مين المبتدأ ومين الخبر.
+          </p>
+          <div class="mrb-ord__build" data-ord-build></div>
+          <div class="mrb-ord__pool" data-ord-pool></div>
+          <p class="mrb-ord__msg" data-ord-msg></p>
+          <div class="mrb-ord__bar">
+            <button class="mrb-pick" type="button" data-ord-reset>رجّع الكلمات</button>
+            <button class="mrb-pick" type="button" data-ord-next>جملة تانية</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mrb-panel" data-lab="srf" role="tabpanel">
+        <div class="mrb-card" data-srf>
+          <p class="mrb-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 15l2 2-2 2"/></svg>
+            اختار الفعل والزمن، وشوفه بيتصرّف مع كل ضمير.
+          </p>
+          <div class="mrb-picks" data-srf-verbs></div>
+          <div class="mrb-picks" data-srf-tense></div>
+          <div class="mrb-srf__grid" data-srf-rows></div>
+          <p class="mrb-srf__note" data-srf-note></p>
+        </div>
+      </div>
+
       <a class="mrb-cta" href="exam.html">
         جرّب امتحان تجريبي — ٨ أسئلة وتصحيح فوري
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
