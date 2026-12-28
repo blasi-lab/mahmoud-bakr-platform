@@ -1,0 +1,29 @@
+/* مختبر التشريح 3D: ستايل مشترك بين صفحة المختبر والرئيسية */
+.lesson-page{padding-block:24px 60px}
+.page-head{margin-bottom:16px}
+.page-head h1{font-size:clamp(21px,5.4vw,29px);color:var(--navy);margin:6px 0 8px;line-height:1.4}
+.page-head p{margin:0;color:#4A553D;font-size:12.5px;line-height:2}
+.model-card{margin-bottom:14px}
+.model-card__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.model-card__top h2{font-size:15.5px;color:var(--navy);margin:0}
+.model-card__top span{font-size:10px;color:var(--muted)}
+.model-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#10140C;border:1px solid var(--line)}
+.model-card--hero .model-stage{aspect-ratio:4/3;border-radius:18px}
+.model-stage__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.model-stage__play{position:absolute;inset:auto 0 0;padding:14px;display:flex;justify-content:center;background:linear-gradient(transparent,rgba(16,20,12,.85))}
+.model-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.model-stage.is-loading .model-stage__play{display:none}
+.model-stage.is-loading:after{content:"بيحمّل الموديل…";position:absolute;inset:auto 0 12px;text-align:center;color:#E7EDB6;font-size:11px;font-weight:800}
+.model-stage.is-failed .model-stage__play{display:none}
+.model-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.9}
+.model-credit{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.8}
+.model-credit a{color:#33501F;font-weight:800}
+.models-grid{display:grid;gap:14px}
+.more-models{margin:2px 0 16px}
+.more-toggle{width:100%}
+@media(min-width:720px){.models-grid{grid-template-columns:1fr 1fr}}
+.lesson-body h2{font-size:16px;color:var(--navy);margin:0 0 8px}
+.lesson-body p{font-size:12.5px;color:#4A553D;line-height:2.1;margin:0 0 10px}
+
+/* العناصر المخفية تفضل مخفية حتى مع display:grid */
+.models-grid[hidden],.more-models[hidden],.lab-inline[hidden]{display:none!important}

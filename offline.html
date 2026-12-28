@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مفيش نت — بكر</title>
+<meta name="theme-color" content="#466732">
+<link rel="icon" type="image/svg+xml" href="assets/ph/white.svg">
+<style>
+  :root{--olive:#466732;--olive-dark:#33501f;--lime:#c6d122;--cream:#f7f8ef}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{min-height:100vh;display:grid;place-items:center;padding:28px;
+    font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;color:var(--cream);
+    background:radial-gradient(120% 90% at 78% 12%,#7d9a3e 0%,#5c7a35 42%,#3f5c2b 72%,#2f4620 100%)}
+  .card{width:100%;max-width:440px;text-align:center}
+  .leaf{width:64px;height:64px;margin:0 auto 22px;border-radius:18px;background:var(--olive);
+    display:grid;place-items:center;box-shadow:0 0 0 1px rgba(198,209,34,.45)}
+  h1{font-size:26px;line-height:1.4;margin-bottom:12px}
+  p{font-size:16px;line-height:1.8;color:rgba(247,248,239,.82);margin-bottom:26px}
+  .btn{display:inline-block;background:var(--lime);color:#243213;font-weight:800;font-size:17px;
+    padding:14px 30px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .hint{margin-top:22px;font-size:13.5px;color:rgba(247,248,239,.62)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="leaf">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c6d122" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21c-5 0-8-3.6-8-8 0-3.1 2-5.6 4.3-6.9-.4 2.6.4 4.7 2 6.3 1.7 1.7 4.1 2.4 6.6 2-1.2 3.8-3.9 6.6-4.9 6.6z"/>
+        <path d="M12 21v-6"/>
+      </svg>
+    </div>
+    <h1>الصفحة دي مش متخزنة على الجهاز</h1>
+    <p>النت واقف، والصفحة اللي طلبتها لسه ماتفتحتش قبل كده على الجهاز ده. الصفحات اللي زرتها قبل كده بتفتح عادي من غير نت.</p>
+    <button class="btn" onclick="location.reload()">جرّب تاني</button>
+    <p class="hint">أول ما النت يرجع، كل حاجة هتشتغل زي ما هي.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,265 @@
+/* ============================================================
+   arabic-lab.js — «مختبر اللغة»: أربع أدوات متعمولة للعربي بس
+   المُعرِب · كاشف البلاغة · مفتاح التشكيل · تحدي الهمزة
+   كله من غير أي مكتبة ومن غير سيرفر.
+   ============================================================ */
+(function () {
+  "use strict";
+  var root = document.getElementById("lab");
+  if (!root) return;
+
+  /* ---------- 1) المُعرِب ---------- */
+  var SENTENCES = [
+    {
+      id: 1,
+      label: "جملة فعلية",
+      words: [
+        { w: "كَتَبَ", state: "fi3l", type: "فعل", text: "فعل ماضٍ مبني على الفتح، لا محل له من الإعراب." },
+        { w: "الطَّالِبُ", state: "raf", type: "مرفوع", text: "فاعل مرفوع، وعلامة رفعه الضمة الظاهرة على آخره." },
+        { w: "الدَّرْسَ", state: "nasb", type: "منصوب", text: "مفعول به منصوب، وعلامة نصبه الفتحة الظاهرة على آخره." },
+        { w: "بِإِتْقَانٍ", state: "jarr", type: "مجرور", text: "اسم مجرور بالباء، وعلامة جره الكسرة الظاهرة على آخره." }
+      ],
+      note: "الجملة الفعلية بتبدأ بفعل، وبعدها فاعل مرفوع، وبعدها مفعول به منصوب. الضمة والفتحة هما اللي بيقولوا لك مين بيعمل ومين بيتعمل عليه."
+    },
+    {
+      id: 2,
+      label: "إنَّ وأخواتها",
+      words: [
+        { w: "إِنَّ", state: "harf", type: "حرف", text: "حرف توكيد ونصب مبني على الفتح، لا محل له من الإعراب." },
+        { w: "العِلْمَ", state: "nasb", type: "منصوب", text: "اسم «إنَّ» منصوب، وعلامة نصبه الفتحة الظاهرة." },
+        { w: "نُورٌ", state: "raf", type: "مرفوع", text: "خبر «إنَّ» مرفوع، وعلامة رفعه الضمة الظاهرة." },
+        { w: "يُضِيءُ", state: "raf", type: "مرفوع", text: "فعل مضارع مرفوع لتجرّده من الناصب والجازم، وعلامة رفعه الضمة، والفاعل ضمير مستتر تقديره «هو»." },
+        { w: "الطَّرِيقَ", state: "nasb", type: "منصوب", text: "مفعول به منصوب، وعلامة نصبه الفتحة الظاهرة." }
+      ],
+      note: "«إنَّ» بتقلب الجملة الاسمية: المبتدأ بيبقى اسمًا لها منصوبًا، والخبر بيبقى خبرها مرفوعًا. نفس الحركة بتتغير وظيفتها."
+    },
+    {
+      id: 3,
+      label: "جزم المضارع",
+      words: [
+        { w: "لَمْ", state: "harf", type: "حرف", text: "حرف نفي وجزم وقلب مبني على السكون، لا محل له من الإعراب." },
+        { w: "يَذْهَبْ", state: "jazm", type: "مجزوم", text: "فعل مضارع مجزوم بـ«لم»، وعلامة جزمه السكون الظاهر على آخره." },
+        { w: "مُحَمَّدٌ", state: "raf", type: "مرفوع", text: "فاعل مرفوع، وعلامة رفعه الضمة الظاهرة." },
+        { w: "إِلَى", state: "harf", type: "حرف", text: "حرف جر مبني على السكون، لا محل له من الإعراب." },
+        { w: "المَدْرَسَةِ", state: "jarr", type: "مجرور", text: "اسم مجرور بـ«إلى»، وعلامة جره الكسرة الظاهرة." }
+      ],
+      note: "«لم» بتجزم الفعل المضارع، وبتقلب معناه للماضي. علامة الجزم هنا السكون، وعلامة الجر الكسرة — حركتان مختلفتان في جملة واحدة."
+    }
+  ];
+
+  /* ---------- 2) كاشف البلاغة ---------- */
+  var BALAGHA = [
+    {
+      id: 1,
+      before: "العِلْمُ ",
+      spot: "نُورٌ",
+      after: " يُضِيءُ لِصَاحِبِهِ.",
+      kind: "تشبيه بليغ",
+      why: "اتشبَّه العلمُ بالنور، واتحذفت الأداة ووجه الشبه، فبقى المعنى أقوى وأقرب للذهن.",
+      effect: "لما الأداة تتشال، القارئ بيحسّ إن التشبيه حقيقة مش مقارنة."
+    },
+    {
+      id: 2,
+      before: "رَأَيْتُ ",
+      spot: "أَسَدًا",
+      after: " يَخْطُبُ فِي القَوْمِ.",
+      kind: "استعارة تصريحية",
+      why: "المقصود رجلٌ شجاعٌ خطيب، لكن المشبَّه اتحذف واتساب المشبَّه به (الأسد) هو اللي ظهر في الجملة.",
+      effect: "الصورة بقت حيّة: الشجاعة بقت شكلًا قدامك، مش وصفًا مجردًا."
+    },
+    {
+      id: 3,
+      before: "فُلانٌ ",
+      spot: "طَوِيلُ اليَدِ",
+      after: " فِيمَا لَيْسَ لَهُ.",
+      kind: "كناية",
+      why: "مش المقصود طول اليد حقيقةً، لكن القدرة والأخذ بغير حق. المعنى في اللازم، مش في الظاهر.",
+      effect: "الكناية بتخلي القارئ هو اللي يوصل للمعنى، فالمعنى بيبقى أرسخ."
+    }
+  ];
+
+  /* ---------- 4) تحدي الهمزة ---------- */
+  var HAMZA = [
+    { w: "اسْتَخْرَجَ", ans: "وصل", why: "فعل خماسي (استفعل) — همزته همزة وصل، بتتنطق في أول الكلام وبتسقط في وصله." },
+    { w: "إِخْرَاج", ans: "قطع", why: "مصدر الفعل الرباعي «أخرج» — همزته قطع، بتتنطق دايماً." },
+    { w: "اطْمَأَنَّ", ans: "وصل", why: "فعل خماسي — همزة وصل." },
+    { w: "أَحْمَد", ans: "قطع", why: "اسم عَلَم، وأسماء الأعلام غالبًا همزة قطع (إلا: اسم، ابن، ابنة، امرؤ، امرأة، اثنان، اثنتان)." },
+    { w: "اسْم", ans: "وصل", why: "من الأسماء السبعة اللي همزتها وصل: اسم، ابن، ابنة، امرؤ، امرأة، اثنان، اثنتان." },
+    { w: "انْطَلَقَ", ans: "وصل", why: "فعل خماسي — همزة وصل." },
+    { w: "إِحْسَان", ans: "قطع", why: "مصدر الفعل الرباعي «أحسن» — همزة قطع." },
+    { w: "ابْن", ans: "وصل", why: "من الأسماء السبعة اللي همزتها وصل." }
+  ];
+
+  /* ---------- تشغيل: التابات ---------- */
+  var tabs = [].slice.call(root.querySelectorAll(".lab-tab"));
+  var panels = [].slice.call(root.querySelectorAll(".lab-panel"));
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var key = tab.getAttribute("data-lab");
+      tabs.forEach(function (t) { t.classList.toggle("on", t === tab); });
+      panels.forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-lab") === key); });
+      try { tab.scrollIntoView({ inline: "nearest", block: "nearest" }); } catch (e) {}
+    });
+  });
+
+  /* ---------- المُعرِب ---------- */
+  var mu = root.querySelector("[data-mu]");
+  if (mu) {
+    var picks = mu.querySelector("[data-mu-picks]");
+    var sentenceEl = mu.querySelector("[data-mu-sentence]");
+    var outEl = mu.querySelector("[data-mu-out]");
+    var current = SENTENCES[0];
+
+    SENTENCES.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lab-pick" + (i === 0 ? " on" : "");
+      b.textContent = s.label;
+      b.addEventListener("click", function () {
+        current = s;
+        [].slice.call(picks.children).forEach(function (c) { c.classList.toggle("on", c === b); });
+        renderSentence();
+      });
+      picks.appendChild(b);
+    });
+
+    function renderSentence() {
+      sentenceEl.innerHTML = "";
+      outEl.innerHTML = '<p class="lab-out__empty">دوس على أي كلمة في الجملة، وهتلاقي إعرابها وعلامة إعرابها هنا.</p>';
+      current.words.forEach(function (item) {
+        var w = document.createElement("button");
+        w.type = "button";
+        w.className = "lab-word";
+        w.setAttribute("data-state", item.state);
+        w.textContent = item.w;
+        w.addEventListener("click", function () {
+          [].slice.call(sentenceEl.children).forEach(function (c) { c.classList.remove("on"); });
+          w.classList.add("on");
+          outEl.innerHTML =
+            '<div class="lab-out__word"><b></b><span class="lab-badge"></span></div>' +
+            '<p class="lab-out__text"></p><p class="lab-out__note"></p>';
+          outEl.querySelector("b").textContent = item.w;
+          var badge = outEl.querySelector(".lab-badge");
+          badge.textContent = item.type;
+          badge.setAttribute("data-state", item.state);
+          outEl.querySelector(".lab-out__text").textContent = item.text;
+          outEl.querySelector(".lab-out__note").textContent = current.note;
+        });
+        sentenceEl.appendChild(w);
+      });
+    }
+    renderSentence();
+  }
+
+  /* ---------- كاشف البلاغة ---------- */
+  var bl = root.querySelector("[data-bl]");
+  if (bl) {
+    var list = bl.querySelector("[data-bl-list]");
+    var bout = bl.querySelector("[data-bl-out]");
+    BALAGHA.forEach(function (b) {
+      var line = document.createElement("p");
+      line.className = "lab-line";
+      line.appendChild(document.createTextNode(b.before));
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lab-spot";
+      btn.textContent = b.spot;
+      line.appendChild(btn);
+      line.appendChild(document.createTextNode(b.after));
+      btn.addEventListener("click", function () {
+        [].slice.call(list.querySelectorAll(".lab-spot")).forEach(function (s) { s.classList.remove("on"); });
+        btn.classList.add("on");
+        bout.innerHTML =
+          '<div class="lab-out__word"><b></b><span class="lab-badge"></span></div>' +
+          '<p class="lab-out__text"></p><p class="lab-out__note"></p>';
+        bout.querySelector("b").textContent = b.spot;
+        var badge = bout.querySelector(".lab-badge");
+        badge.textContent = b.kind;
+        badge.removeAttribute("data-state");
+        bout.querySelector(".lab-out__text").textContent = b.why;
+        bout.querySelector(".lab-out__note").textContent = b.effect;
+      });
+      list.appendChild(line);
+    });
+    bout.innerHTML = '<p class="lab-out__empty">دوس على الكلمة الملوّنة في أي سطر، تعرف نوع الصورة البلاغية وسرّ جمالها.</p>';
+  }
+
+  /* ---------- مفتاح التشكيل ---------- */
+  var sh = root.querySelector("[data-sh]");
+  if (sh) {
+    var shapeEl = sh.querySelector("[data-sh-text]");
+    var toggle = sh.querySelector("[data-sh-toggle]");
+    var bare = "العلم يرفع بيتا لا عماد له، والجهل يهدم بيت العز والشرف.";
+    var shaped = "العِلْمُ يَرْفَعُ بَيْتًا لا عِمَادَ لَهُ، وَالجَهْلُ يَهْدِمُ بَيْتَ العِزِّ وَالشَّرَفِ.";
+    function paint(text, on) {
+      shapeEl.innerHTML = "";
+      [].slice.call(text).forEach(function (ch) {
+        if ("\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652\u0670".indexOf(ch) !== -1) {
+          var s = document.createElement("span");
+          s.textContent = ch;
+          if (!on) s.className = "no";
+          shapeEl.appendChild(s);
+        } else {
+          shapeEl.appendChild(document.createTextNode(ch));
+        }
+      });
+    }
+    paint(shaped, true);
+    var on = true;
+    toggle.addEventListener("click", function () {
+      on = !on;
+      [].slice.call(shapeEl.querySelectorAll("span")).forEach(function (s) {
+        s.classList.toggle("no", !on);
+      });
+      toggle.textContent = on ? "شيل التشكيل" : "حُطّ التشكيل";
+      toggle.classList.toggle("off", !on);
+    });
+  }
+
+  /* ---------- تحدي الهمزة ---------- */
+  var qz = root.querySelector("[data-qz]");
+  if (qz) {
+    var i = 0, score = 0, answered = false;
+    var wordEl = qz.querySelector("[data-qz-word]");
+    var opts = [].slice.call(qz.querySelectorAll(".lab-opt"));
+    var fb = qz.querySelector("[data-qz-fb]");
+    var bar = qz.querySelector("[data-qz-bar]");
+    var next = qz.querySelector("[data-qz-next]");
+
+    function load() {
+      answered = false;
+      var q = HAMZA[i];
+      wordEl.textContent = q.w;
+      fb.textContent = "";
+      next.disabled = true;
+      bar.textContent = "سؤال " + (i + 1) + " من " + HAMZA.length + " · صح " + score;
+      opts.forEach(function (o) {
+        o.classList.remove("ok", "no");
+        o.disabled = false;
+      });
+    }
+    opts.forEach(function (o) {
+      o.addEventListener("click", function () {
+        if (answered) return;
+        answered = true;
+        var q = HAMZA[i];
+        var right = o.getAttribute("data-ans") === q.ans;
+        if (right) score += 1;
+        o.classList.add(right ? "ok" : "no");
+        opts.forEach(function (x) {
+          x.disabled = true;
+          if (x.getAttribute("data-ans") === q.ans) x.classList.add("ok");
+        });
+        fb.textContent = (right ? "صح. " : "الإجابة الصح: " + q.ans + ". ") + q.why;
+        next.disabled = false;
+        bar.textContent = "سؤال " + (i + 1) + " من " + HAMZA.length + " · صح " + score;
+      });
+    });
+    next.addEventListener("click", function () {
+      i = (i + 1) % HAMZA.length;
+      if (i === 0) { score = 0; }
+      load();
+    });
+    load();
+  }
+})();

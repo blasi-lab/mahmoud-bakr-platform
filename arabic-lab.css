@@ -1,0 +1,125 @@
+/* ============================================================
+   arabic-lab.css — «مختبر اللغة»: أدوات متعمولة للعربي بس
+   ملف مستقل، وقواعده محصورة في body[data-page="home"] #lab
+   ============================================================ */
+body[data-page="home"] .lab-section{
+  --lab-bg:#141A0E; --lab-card:#1C2413; --lab-line:rgba(231,237,182,.18);
+  --lab-ink:#F3F6E4; --lab-mut:#B9C39E;
+  --raf:#7BC96F; --nasb:#F08A6B; --jarr:#7FB3F0; --jazm:#C89BF0; --harf:#D9DCC4;
+  position:relative;background:var(--lab-bg);color:var(--lab-ink);
+  padding:clamp(46px,7vw,86px) 0;overflow:hidden;
+}
+body[data-page="home"] .lab-section::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 78% 0%,rgba(198,209,34,.13),transparent 70%),
+             radial-gradient(50% 46% at 8% 100%,rgba(198,209,34,.09),transparent 70%);
+}
+body[data-page="home"] .lab-section .container{position:relative}
+body[data-page="home"] .lab-head{max-width:640px;margin:0 auto 26px;text-align:center}
+body[data-page="home"] .lab-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(231,237,182,.12);
+  border:1px solid var(--lab-line);color:#E7EDB6;border-radius:999px;
+  padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.2px}
+body[data-page="home"] .lab-eyebrow i{width:7px;height:7px;border-radius:50%;background:#C6D122;box-shadow:0 0 0 4px rgba(198,209,34,.18);display:block}
+body[data-page="home"] .lab-head h2{
+  font-size:clamp(26px,5.4vw,40px);line-height:1.35;margin:14px 0 10px;color:#fff;font-weight:900}
+body[data-page="home"] .lab-head h2 em{font-style:normal;color:#C6D122}
+body[data-page="home"] .lab-head p{color:var(--lab-mut);font-size:14.5px;line-height:1.9;margin:0}
+
+body[data-page="home"] .lab-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;justify-content:flex-start}
+body[data-page="home"] .lab-tabs::-webkit-scrollbar{display:none}
+body[data-page="home"] .lab-tab{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:800;
+  color:#DCE3C6;background:rgba(255,255,255,.05);border:1px solid var(--lab-line);
+  border-radius:12px;padding:10px 14px;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+body[data-page="home"] .lab-tab b{font-size:15px;font-weight:900;color:#C6D122}
+body[data-page="home"] .lab-tab.on{background:#C6D122;border-color:#C6D122;color:#141A0E}
+body[data-page="home"] .lab-tab.on b{color:#141A0E}
+
+body[data-page="home"] .lab-panel{display:none;animation:labIn .32s ease both}
+body[data-page="home"] .lab-panel.on{display:block}
+@keyframes labIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+body[data-page="home"] .lab-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid var(--lab-line);border-radius:18px;padding:clamp(14px,3vw,22px)}
+body[data-page="home"] .lab-hint{display:flex;align-items:center;gap:8px;color:var(--lab-mut);font-size:12.5px;font-weight:700;margin:0 0 12px}
+body[data-page="home"] .lab-hint svg{flex:0 0 auto;opacity:.8}
+
+/* شرائح اختيار الجملة */
+body[data-page="home"] .lab-picks{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+body[data-page="home"] .lab-pick{
+  font:inherit;font-size:12px;font-weight:800;color:#DCE3C6;background:rgba(255,255,255,.05);
+  border:1px solid var(--lab-line);border-radius:999px;padding:6px 12px;cursor:pointer}
+body[data-page="home"] .lab-pick.on{background:#E7EDB6;border-color:#E7EDB6;color:#141A0E}
+
+/* الجملة: كلمات قابلة للضغط */
+body[data-page="home"] .lab-sentence{
+  display:flex;flex-wrap:wrap;gap:6px 4px;direction:rtl;
+  font-family:'Amiri','Cairo',serif;font-size:clamp(24px,6.2vw,34px);line-height:2;margin:2px 0 16px}
+body[data-page="home"] .lab-word{
+  font:inherit;color:#F3F6E4;background:transparent;border:0;border-bottom:2px dotted rgba(231,237,182,.35);
+  padding:0 3px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+body[data-page="home"] .lab-word:hover{background:rgba(231,237,182,.12)}
+body[data-page="home"] .lab-word.on{background:#E7EDB6;color:#141A0E;border-color:transparent}
+body[data-page="home"] .lab-word[data-state="raf"].on{background:var(--raf)}
+body[data-page="home"] .lab-word[data-state="nasb"].on{background:var(--nasb)}
+body[data-page="home"] .lab-word[data-state="jarr"].on{background:var(--jarr)}
+body[data-page="home"] .lab-word[data-state="jazm"].on{background:var(--jazm)}
+body[data-page="home"] .lab-word[data-state="harf"].on{background:var(--harf)}
+
+body[data-page="home"] .lab-out{
+  border:1px dashed var(--lab-line);border-radius:14px;padding:13px 14px;min-height:96px;
+  background:rgba(0,0,0,.18)}
+body[data-page="home"] .lab-out__empty{color:var(--lab-mut);font-size:13px;font-weight:700;line-height:1.9}
+body[data-page="home"] .lab-out__word{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+body[data-page="home"] .lab-out__word b{font-family:'Amiri',serif;font-size:26px;color:#fff;font-weight:700}
+body[data-page="home"] .lab-badge{font-size:11px;font-weight:900;border-radius:999px;padding:4px 10px;color:#141A0E;background:#E7EDB6}
+body[data-page="home"] .lab-badge[data-state="raf"]{background:var(--raf)}
+body[data-page="home"] .lab-badge[data-state="nasb"]{background:var(--nasb)}
+body[data-page="home"] .lab-badge[data-state="jarr"]{background:var(--jarr)}
+body[data-page="home"] .lab-badge[data-state="jazm"]{background:var(--jazm)}
+body[data-page="home"] .lab-badge[data-state="harf"]{background:var(--harf)}
+body[data-page="home"] .lab-out__text{font-size:14px;line-height:1.95;color:#E7EDB6;margin:0}
+body[data-page="home"] .lab-out__note{font-size:12.5px;line-height:1.9;color:var(--lab-mut);margin:8px 0 0}
+
+body[data-page="home"] .lab-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;font-weight:800;color:var(--lab-mut)}
+body[data-page="home"] .lab-legend span{display:inline-flex;align-items:center;gap:6px}
+body[data-page="home"] .lab-legend i{width:10px;height:10px;border-radius:3px;display:block}
+
+/* البلاغة */
+body[data-page="home"] .lab-line{font-family:'Amiri',serif;font-size:clamp(21px,5.2vw,28px);line-height:2.1;color:#F3F6E4;margin:0 0 14px}
+body[data-page="home"] .lab-spot{
+  font:inherit;background:rgba(198,209,34,.16);color:#EFF7B8;border:0;border-bottom:2px solid #C6D122;
+  border-radius:6px;padding:0 4px;cursor:pointer}
+body[data-page="home"] .lab-spot.on{background:#C6D122;color:#141A0E}
+
+/* التشكيل */
+body[data-page="home"] .lab-shape{font-family:'Amiri',serif;font-size:clamp(20px,5vw,27px);line-height:2.2;color:#F3F6E4;margin:0 0 14px;min-height:4.6em}
+body[data-page="home"] .lab-shape span{transition:opacity .35s}
+body[data-page="home"] .lab-shape.no span{opacity:0}
+body[data-page="home"] .lab-toggle-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body[data-page="home"] .lab-switch{
+  font:inherit;font-size:12.5px;font-weight:900;color:#141A0E;background:#C6D122;border:0;
+  border-radius:999px;padding:10px 18px;cursor:pointer}
+body[data-page="home"] .lab-switch.off{background:rgba(255,255,255,.1);color:#DCE3C6;border:1px solid var(--lab-line)}
+
+/* تحدي الهمزة */
+body[data-page="home"] .lab-quiz__word{font-family:'Amiri',serif;font-size:clamp(30px,8vw,44px);color:#fff;text-align:center;margin:6px 0 16px}
+body[data-page="home"] .lab-quiz__opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body[data-page="home"] .lab-opt{
+  font:inherit;font-size:13.5px;font-weight:900;color:#F3F6E4;background:rgba(255,255,255,.06);
+  border:1px solid var(--lab-line);border-radius:12px;padding:13px 10px;cursor:pointer}
+body[data-page="home"] .lab-opt.ok{background:#7BC96F;border-color:#7BC96F;color:#10240F}
+body[data-page="home"] .lab-opt.no{background:#F08A6B;border-color:#F08A6B;color:#2A0F07}
+body[data-page="home"] .lab-quiz__fb{margin:12px 0 0;font-size:13px;line-height:1.95;color:var(--lab-mut);min-height:2.6em}
+body[data-page="home"] .lab-quiz__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px;font-weight:800;color:var(--lab-mut)}
+body[data-page="home"] .lab-next{
+  font:inherit;font-size:12.5px;font-weight:900;color:#141A0E;background:#E7EDB6;border:0;
+  border-radius:999px;padding:9px 16px;cursor:pointer}
+body[data-page="home"] .lab-next[disabled]{opacity:.45;cursor:default}
+
+@media(min-width:760px){
+  body[data-page="home"] .lab-tabs{justify-content:center}
+  body[data-page="home"] .lab-quiz__opts{grid-template-columns:1fr 1fr}
+}

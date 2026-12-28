@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>انسخ ملف الإعداد</title>
+<style>
+  :root{--ink:#12202e;--muted:#5b6b7c;--gold:#c9a227;--line:#e3e7ec;--ok:#0f8a4d;--bad:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6f7f9;color:var(--ink);font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;padding:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;max-width:520px;width:100%;padding:20px 18px 22px;
+        box-shadow:0 10px 30px rgba(18,32,46,.06)}
+  h1{font-size:1.25rem;margin:0 0 8px;line-height:1.5}
+  p{margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:.95rem}
+  .file{background:#f2f4f7;border-radius:12px;padding:11px 13px;font-size:.88rem;color:var(--muted);
+        display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .file b{color:var(--ink)}
+  button{width:100%;border:0;border-radius:14px;padding:18px 16px;font-size:1.12rem;font-weight:700;color:#12202e;
+         background:var(--gold);cursor:pointer;font-family:inherit}
+  button[disabled]{opacity:.55}
+  .status{margin-top:12px;font-size:.93rem;line-height:1.7;min-height:1.5em}
+  .ok{color:var(--ok);font-weight:700}
+  .bad{color:var(--bad);font-weight:700}
+  .nav{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;font-size:.9rem}
+  .nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:#0b63c5}
+  .nav a.here{background:#eef1f5;color:var(--ink);font-weight:700;border-color:#cfd6de}
+  textarea{width:100%;height:140px;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;
+           font-family:ui-monospace,monospace;font-size:.78rem;display:none}
+  a{color:#0b63c5}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="title">انسخ ملف الإعداد</h1>
+  <p>اضغط الزرار، وبعدها الصق في SQL Editor واضغط Run. مش محتاج تحدد نص ولا تنسخ بإيدك.</p>
+
+  <div class="file">
+    <span>الملف: <b id="fname">…</b></span>
+    <span id="fmeta">…</span>
+  </div>
+
+  <button id="copy" disabled>انسخ الكل</button>
+  <div class="status" id="status">بيحمّل الملف…</div>
+
+  <div class="nav" id="nav"></div>
+
+  <textarea id="manual" readonly></textarea>
+  <p style="margin-top:12px;font-size:.82rem">
+    لو الزرار مشتغلش: <a id="raw" href="#">افتح الملف نفسه</a> وحدد الكل وانسخ.
+  </p>
+</div>
+
+<script>
+(function () {
+  var TITLES = {
+    "iuxyx_setup_1.sql": "الجزء ١ من ٤ — الجداول والواجهات",
+    "iuxyx_setup_2.sql": "الجزء ٢ من ٤ — الدوال والمشغلات",
+    "iuxyx_setup_3.sql": "الجزء ٣ من ٤ — سياسات الصلاحيات",
+    "iuxyx_setup_4.sql": "الجزء ٤ من ٤ — الصلاحيات والإعدادات ودور المدرس",
+    "supabase_bootstrap_all.sql": "ملف إعداد منصة الأستاذ محمود بكر",
+    "elsawy_setup_1.sql": "الجزء ١ من ٤ — الجداول والواجهات",
+    "elsawy_setup_2.sql": "الجزء ٢ من ٤ — الدوال والمشغلات",
+    "elsawy_setup_3.sql": "الجزء ٣ من ٤ — سياسات الصلاحيات",
+    "elsawy_setup_4.sql": "الجزء ٤ من ٤ — الصلاحيات والإعدادات"
+  };
+  var SERIES = ["iuxyx_setup_1.sql", "iuxyx_setup_2.sql", "iuxyx_setup_3.sql", "iuxyx_setup_4.sql"];
+  var FALLBACK = ["iuxyx_setup_1.sql", "supabase_bootstrap_all.sql"];
+
+  var qs = new URLSearchParams(location.search);
+  var want = qs.get("file");
+  var text = "";
+  var fnameEl = document.getElementById("fname");
+  var metaEl = document.getElementById("fmeta");
+  var titleEl = document.getElementById("title");
+  var navEl = document.getElementById("nav");
+  var btn = document.getElementById("copy");
+  var statusEl = document.getElementById("status");
+  var manual = document.getElementById("manual");
+  var raw = document.getElementById("raw");
+
+  function setStatus(msg, cls) {
+    statusEl.className = "status" + (cls ? " " + cls : "");
+    statusEl.textContent = msg;
+  }
+
+  function nav(current, prefix) {
+    navEl.innerHTML = "";
+    var list = [1, 2, 3, 4].map(function (i) { return prefix + "_setup_" + i + ".sql"; });
+    list.forEach(function (f, i) {
+      var a = document.createElement("a");
+      a.href = "copy.html?file=" + f;
+      a.textContent = ["١", "٢", "٣", "٤"][i];
+      if (f === current) { a.className = "here"; }
+      navEl.appendChild(a);
+    });
+  }
+
+  function load(name, loud) {
+    return fetch(name + "?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (t) {
+        if (!t || t.length < 200) throw new Error("الملف فاضي");
+        text = t;
+        fnameEl.textContent = name;
+        metaEl.textContent = t.split("\n").length + " سطر · " + (t.length / 1024).toFixed(1) + " كيلوبايت";
+        titleEl.textContent = TITLES[name] || "انسخ ملف الإعداد";
+        document.title = TITLES[name] || "انسخ ملف الإعداد";
+        raw.href = name;
+        var mm = name.match(/^(iuxyx|elsawy)_setup_\d\.sql$/);
+        if (mm) { nav(name, mm[1]); } else { navEl.innerHTML = ""; }
+        btn.disabled = false;
+        setStatus("الملف جاهز. اضغط الزرار.", "");
+        return true;
+      })
+      .catch(function (e) {
+        if (loud) { setStatus("مش عارف أحمّل الملف: " + e.message, "bad"); }
+        throw e;
+      });
+  }
+
+  function tryNext(i) {
+    if (want) { return load(want, true); }
+    if (i >= FALLBACK.length) { setStatus("مفيش ملف إعداد موجود هنا.", "bad"); return; }
+    load(FALLBACK[i], false).catch(function () { tryNext(i + 1); });
+  }
+
+  btn.addEventListener("click", function () {
+    if (!text) { setStatus("الملف لسه بيحمّل.", "bad"); return; }
+    var done = function () { setStatus("اتنسخ بالكامل ✓ — الصقه في SQL Editor واضغط Run.", "ok"); };
+    var fallback = function () {
+      manual.style.display = "block";
+      manual.value = text;
+      manual.focus();
+      manual.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      if (ok) { done(); } else {
+        setStatus("المتصفح منع النسخ التلقائي. النص محدد تحت، اضغط مطوّل عليه واختار «نسخ».", "bad");
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  tryNext(0);
+})();
+</script>
+</body>
+</html>

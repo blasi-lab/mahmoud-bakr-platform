@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* الوضع الليلي: بنحدد الثيم قبل أول رسم للصفحة علشان مفيش وميض */
+(function(){try{var t=localStorage.getItem("sawy-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
+<meta name="description" content="بكر - منصة أ. محمود بكر لللغة عربية. اللغة العربية اللي بتشوفها… مش اللي بتحفظها: رسم قبل الكلام، ملزمة لكل حصة، امتحان بعد كل فكرة، ومتابعة أسبوعية لمستواك خطوة بخطوة.">
+<meta name="theme-color" content="#466732">
+<meta property="og:title" content="بكر | أ. محمود بكر - اللغة العربية أسهل مما تتخيل">
+<meta property="og:description" content="نبدأ من الصورة. منصة اللغة العربية ولغة عربية مع أ. محمود بكر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blasi-lab.github.io/elsawy-platform/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blasi-lab.github.io/elsawy-platform/og-1200x630.png">
+<meta name="twitter:title" content="بكر | أ. محمود بكر - اللغة العربية أسهل مما تتخيل">
+<meta name="twitter:description" content="نبدأ من الصورة. منصة اللغة العربية ولغة عربية مع أ. محمود بكر.">
+<title>بكر | أ. محمود بكر - اللغة العربية أسهل مما تتخيل</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261228e">
+<link rel="stylesheet" href="landing.css?v=20261228z">
+<link rel="stylesheet" href="olive.css?v=20261228e">
+<link rel="icon" type="image/svg+xml" href="assets/ph/white.svg">
+<link rel="apple-touch-icon" href="assets/ph/white-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بكر">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+/* ---------- بانر المقدمة المتحرك ---------- */
+/* الخلفية: --ink-navy من landing.css (نفس كحلي شريط الفوتر وعلامة اللوجو) */
+.brand-anim {
+  position:relative;
+  background-color:var(--ink-navy,#141A0E);
+  background-image:radial-gradient(760px 420px at 86% 6%, rgba(198,209,34,.18), transparent 62%),
+                   radial-gradient(620px 380px at 6% 96%, rgba(28,36,19,.55), transparent 66%);
+  padding:26px 0 38px;
+}
+.brand-anim__grid { display:grid; grid-template-columns:1fr 520px; gap:44px; align-items:center; }
+body[data-page="home"] .brand-anim__copy { color:#fff; }
+body[data-page="home"] .brand-anim__copy .hero-brand b { color:#fff; }
+body[data-page="home"] .brand-anim__copy .hero-brand-sub { color:rgba(247,248,239,.62); }
+body[data-page="home"] .brand-anim__copy .hero-brand::before { background:var(--gold-2,#E7EDB6); box-shadow:0 0 0 4px rgba(231,237,182,.20); }
+body[data-page="home"] .brand-anim__copy h1 { font-size:clamp(40px,5.6vw,72px); line-height:1.26; letter-spacing:-1.2px; font-weight:900; color:#fff; margin:18px 0 16px; }
+body[data-page="home"] .brand-anim__copy h1 em {
+  font-style:normal; position:relative; display:inline-block;
+  background:linear-gradient(135deg,#E7EDB6 0%,#C6D122 58%,#C6D122 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+body[data-page="home"] .brand-anim__copy h1 em::after {
+  content:""; position:absolute; inset-inline:3%; bottom:.02em; height:3px; border-radius:99px;
+  background:linear-gradient(90deg,transparent,rgba(231,237,182,.55) 16%,rgba(231,237,182,.55) 84%,transparent);
+}
+body[data-page="home"] .brand-anim__copy .hero-lead { max-width:520px; color:rgba(247,248,239,.76); font-size:15.5px; line-height:2.05; margin:0 0 28px; }
+body[data-page="home"] .brand-anim .hero-facts { gap:8px; margin:30px 0 0; }
+body[data-page="home"] .brand-anim .hero-facts li {
+  display:inline-flex; align-items:center; gap:6px;
+  height:22px; padding:0 9px; border-radius:999px;
+  font-size:10.5px; font-weight:800; letter-spacing:.02em;
+}
+body[data-page="home"] .brand-anim .hero-facts svg { width:13px; height:13px; flex:0 0 auto; }
+body[data-page="home"] .brand-anim .hero-facts li.fact-pill--task { background:#E7EDB6; color:#33501F; }
+body[data-page="home"] .brand-anim .hero-facts li.fact-pill--att { background:#F7F8EF; color:#10140C; }
+body[data-page="home"] .brand-anim .hero-facts li.fact-pill--grade { background:#F7F8EF; color:#10140C; }
+@media (min-width:1440px) {
+  body[data-page="home"] .brand-anim .hero-facts { gap:12px; }
+  body[data-page="home"] .brand-anim .hero-facts li { height:28px; padding:0 12px; font-size:11.5px; gap:7px; }
+  body[data-page="home"] .brand-anim .hero-facts svg { width:15px; height:15px; }
+}
+body[data-page="home"] .brand-anim .btn-outline.btn-lg { background:transparent; border:1.5px solid rgba(231,237,182,.40); color:#fff; }
+body[data-page="home"] .brand-anim .btn-outline.btn-lg:hover { background:rgba(231,237,182,.10); border-color:rgba(231,237,182,.72); color:#fff; }
+.brand-anim__media { display:flex; justify-content:center; }
+.brand-anim video { display:block; width:100%; max-width:520px; height:min(74vh,660px); object-fit:cover; object-position:center; background:var(--ink-navy,#141A0E); border-radius:22px; box-shadow:0 30px 64px -26px rgba(32,21,16,.9), 0 0 0 1px rgba(231,237,182,.16); }
+.brand-anim__fallback { display:none; width:100%; max-width:520px; height:min(74vh,660px); background:var(--ink-navy,#141A0E) center 46%/cover no-repeat; border-radius:22px; box-shadow:0 30px 64px -26px rgba(32,21,16,.9), 0 0 0 1px rgba(231,237,182,.16); }
+.hero-grid { grid-template-columns:1fr; }
+.hero .hero-visual { max-width:980px; margin-inline:auto; }
+@media (max-width:900px) {
+  .brand-anim { padding:14px 0 26px; }
+  .brand-anim__grid { grid-template-columns:1fr; gap:20px; }
+  .brand-anim__media { order:-1; }
+  .brand-anim video, .brand-anim__fallback { max-width:100%; height:64vh; }
+  body[data-page="home"] .brand-anim__copy h1 { font-size:clamp(34px,9vw,46px); letter-spacing:-.6px; }
+  body[data-page="home"] .brand-anim__copy .hero-lead { font-size:13.5px; line-height:2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-anim video { display:none; }
+}
+
+/* ===== توحيد لغة التصميم مع لوحة التحكم ===== */
+body[data-page="home"]{
+  --hair:rgba(28,36,19,.10);
+  --r-card:18px; --r-ctl:11px;
+  --sh-1:0 1px 2px rgba(28,36,19,.05);
+  --sh-2:0 2px 4px rgba(28,36,19,.04),0 12px 28px -12px rgba(28,36,19,.16);
+  --sh-3:0 18px 40px -18px rgba(28,36,19,.28);
+  --ink-head:#141A0E; --gold-ink:#33501F; --body-2:#4A553D;
+}
+body[data-page="home"] .step-card,
+body[data-page="home"] .feature-card,
+body[data-page="home"] .group-card,
+body[data-page="home"] .gallery-card,
+body[data-page="home"] .stage-card,
+body[data-page="home"] .media-block{
+  border-radius:18px; border-color:rgba(28,36,19,.10);
+  box-shadow:0 2px 4px rgba(28,36,19,.04),0 12px 28px -12px rgba(28,36,19,.16);
+}
+body[data-page="home"] .step-card:hover,
+body[data-page="home"] .feature-card:hover,
+body[data-page="home"] .group-card:hover,
+body[data-page="home"] .gallery-card:hover,
+body[data-page="home"] .stage-card:hover{
+  box-shadow:0 18px 40px -18px rgba(28,36,19,.28);
+}
+body[data-page="home"] .cta-section{border-radius:18px;box-shadow:0 18px 40px -18px rgba(28,36,19,.28)}
+body[data-page="home"] .feature-icon{width:44px;height:44px;border-radius:13px}
+body[data-page="home"] .btn{border-radius:11px}
+body[data-page="home"] .btn-lg{border-radius:12px}
+body[data-page="home"] .section-heading h2,
+body[data-page="home"] .step-card h3,
+body[data-page="home"] .feature-card h3,
+body[data-page="home"] .group-card h3,
+body[data-page="home"] .stage-card h3{color:#141A0E;font-weight:800;letter-spacing:-.01em}
+body[data-page="home"] .eyebrow{color:var(--gold-ink,#33501F)}
+body[data-page="home"] .feature-card p,
+body[data-page="home"] .group-card p,
+body[data-page="home"] .step-card p,
+body[data-page="home"] .stage-card p{color:#4A553D;font-size:12.5px;line-height:1.75}
+
+/* ---------- إتمام اللغة على الأقسام اللي فاضلة: عناوين، كروت، شرائح ---------- */
+body[data-page="home"] .stages-head h2,
+body[data-page="home"] .quiz-head h3{color:#141A0E;font-weight:800;letter-spacing:-.01em}
+body[data-page="home"] .quiz-head h3{font-size:18px}
+body[data-page="home"] .why-copy h2,
+body[data-page="home"] .method-head h2,
+body[data-page="home"] .cta-section h2{font-weight:800;letter-spacing:-.01em}
+body[data-page="home"] .gallery-sub{color:var(--gold-ink,#33501F)}
+body[data-page="home"] .lesson-frame{border-radius:18px}
+body[data-page="home"] .brand-anim__media video{border-radius:18px}
+body[data-page="home"] .chip{border-radius:12px}
+body[data-page="home"] .flow{border-radius:18px}
+body[data-page="home"] .method-list li{border-radius:18px}
+body[data-page="home"] .hall-band{border-radius:18px}
+body[data-page="home"] .sample-card{border-radius:18px}
+body[data-page="home"] .sample-formula{border-radius:12px}
+/* الهالة الذهبية في الهيرو كانت بتطلع برة الشاشة فتزيح الصفحة 31px على الموبايل */
+html{overflow-x:hidden}
+body[data-page="home"] .hero{overflow-x:clip}
+
+/* owner: section headings, stage card titles and step numerals are solid; outline stays on the hero h1 and the footer wordmark only */
+body[data-page="home"] section h2,
+body[data-page="home"] .step-ghost{-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;text-shadow:none}
+/* stage card titles are filled, not outlined (owner: revert) */
+body[data-page="home"] .stage-body b{-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;color:var(--navy);text-shadow:none}
+html[data-theme="dark"] body[data-page="home"] .stage-body b{color:#E7EDB6}
+/* ===== outline display type (glyphs as stroke, no fill) ===== */
+body[data-page="home"] .hero-copy h1,
+body[data-page="home"] .hero-copy h1 em,
+body[data-page="home"] .brand--footer .brand-name{
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  background:none!important;
+  -webkit-text-stroke:1.1px #1C2413;
+  text-shadow:none;
+}
+body[data-page="home"] .hero-copy h1,
+body[data-page="home"] .hero-copy h1 em{-webkit-text-stroke-width:1.4px;-webkit-text-stroke-color:#E7EDB6}
+body[data-page="home"] .brand--footer .brand-name{-webkit-text-stroke-width:1px;-webkit-text-stroke-color:#E7EDB6}
+html[data-theme="dark"] body[data-page="home"] .hero-copy h1,
+html[data-theme="dark"] body[data-page="home"] .hero-copy h1 em,
+html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
+  -webkit-text-stroke-color:#E7EDB6;
+}
+@supports not (-webkit-text-stroke:1px #000){
+  body[data-page="home"] .hero-copy h1,
+  body[data-page="home"] .brand--footer .brand-name{color:inherit}
+}
+</style>
+<link rel="stylesheet" href="arabic-lab.css?v=1">
+</head>
+<body data-page="home">
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash__inner">
+    <b class="splash__name">بكر</b>
+    <span class="splash__sub">اللغة العربية مش حفظ… دي لغة بتفهمها</span>
+  </div>
+</div>
+<script>try{if(sessionStorage.getItem("sawy-splash")){document.getElementById("splash").className="splash is-off";}else{sessionStorage.setItem("sawy-splash","1");}}catch(e){}</script>
+<script>document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("anim-paused",document.hidden);});</script>
+
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <a class="brand brand--lockup" href="index.html" aria-label="بكر - أ. محمود بكر">
+    <img data-ph="assets/teacher-thumb-88.jpg" class="brand-photo" src="assets/ph/white.svg" alt="مستر محمود بكر" width="40" height="40" style="border-radius:50%;object-fit:cover;width:40px;height:40px;flex:0 0 auto;display:block">
+    <span class="brand-text">
+      <b class="brand-name">بكر</b>
+      <small class="brand-sub">اللغة العربية مش حفظ… دي لغة بتفهمها</small>
+    </span>
+  </a>
+  <nav aria-label="روابط الصفحة">
+    <a href="#about">عن المنصة</a>
+    <a href="#how">إزاي بتمشي</a>
+    <a href="#lab">مختبر اللغة</a>
+    <a href="#features">المميزات</a>
+    <a href="#groups">المجموعات</a>
+    <a href="#books">الكتب</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn btn-ghost" id="login-open" href="login.html" aria-expanded="false" aria-controls="login-panel">دخول</a>
+    <a class="btn btn-gold" href="register.html">سجّل الآن</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="الوضع الليلي">
+      <span class="theme-toggle__opt" data-mode="light" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span>
+      <span class="theme-toggle__opt" data-mode="dark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.7 8.7 0 1 0 11 11z"/></svg></span>
+    </button>
+  </div>
+  <button class="menu-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+  <div class="login-panel" id="login-panel" hidden>
+    <div class="login-panel__inner">
+      <form id="quick-login" class="login-panel__form" novalidate>
+        <div class="login-panel__head">
+          <b>دخول سريع</b>
+          <button type="button" class="login-panel__x" id="login-close" aria-label="إغلاق">✕</button>
+        </div>
+        <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" placeholder="name@example.com" required></label>
+        <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" placeholder="كلمة المرور" required></label>
+        <button class="btn btn-gold" type="submit">دخول</button>
+        <p class="login-panel__msg" id="quick-login-msg" role="status" aria-live="polite"></p>
+        <a class="login-panel__full" href="login.html">صفحة الدخول الكاملة</a>
+      </form>
+    </div>
+  </div>
+</header>
+  <div class="install-prompt" id="install-prompt" hidden>
+    <div class="install-prompt__copy"><b>ثبّت المنصة على شاشتك</b><small>تفتح على طول، وتشتغل من غير نت.</small></div>
+    <button class="btn btn-gold btn-sm" id="install-yes" type="button">تثبيت</button>
+    <button class="install-prompt__x" id="install-no" type="button" aria-label="مش دلوقتي">✕</button>
+  </div>
+
+<section class="brand-anim" aria-label="مقدمة المنصة">
+  <div class="living-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="container hero-stage-wrap">
+    <div class="hero-stage" id="hero-stage" hidden>
+      <img class="hero-stage__poster" alt="موديل القلب ثلاثي الأبعاد" decoding="async">
+      <iframe class="hero-stage__embed" title="موديل القلب ثلاثي الأبعاد — Sketchfab" data-src="https://sketchfab.com/models/3f8072336ce94d18b3d0d055a1ece089/embed?autostart=1&amp;autospin=0&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_stop=0&amp;ui_controls=1&amp;ui_annotations=0" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+      <video class="hero-stage__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+  </div>
+  <div class="container brand-anim__grid brand-anim__grid--copy-only">
+    <div class="brand-anim__copy">
+<div class="hero-copy">
+        <span class="hero-brand hero-brand--photo">
+          <img data-ph="assets/teacher/portrait-320.png" class="hero-brand__photo" src="assets/ph/white.svg" alt="أ. محمود بكر" width="56" height="56" decoding="async">
+          <span class="hero-brand__text">
+            <b>بكر</b>
+            <span class="hero-brand-sub">اللغة العربية مش حفظ… دي لغة بتفهمها</span>
+          </span>
+        </span>
+        <h1 id="hero-title">اللغة العربية مش حفظ…<br><em>دي لغة بتفهمها</em></h1>
+        <p class="hero-lead">لغة عربية مع أ. محمود بكر: نحو وبلاغة وأدب وقراءة وتعبير. الشرح بيبدأ من الجملة، ولكل حصة ملزمتها، ولكل قاعدة امتحانها.</p>
+          <p class="hero-note" data-site="hero-note"></p>
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="register.html">ابدأ رحلتك
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#about">اكتشف المنصة</a>
+        </div>
+        <ul class="hero-facts">
+          <li class="fact-pill fact-pill--task"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><circle cx="5" cy="6.5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="17.5" r="1.5"/></svg>إعراب كلمة بكلمة</li>
+          <li class="fact-pill fact-pill--att"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 3.6H9A1.5 1.5 0 0 0 7.5 5.1v11.3"/><path d="M12 7.6h4.1l3.4 3.4v7.4a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5V9.1a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M15.9 7.7v3.5h3.5"/></svg>ملزمة لكل حصة</li>
+          <li class="fact-pill fact-pill--grade"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.4l4.7-4.9 3.2 3 5.2-6.2"/><path d="M13.1 9.3h3.7v3.7"/><path d="M3.6 20.4h16.8"/></svg>متابعة أسبوعية</li>
+        </ul>
+      </div>
+    </div>
+</section>
+
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>إعراب كلمة بكلمة</span><i>✦</i><span>متابعة أسبوعية</span><i>✦</i><span>امتحان بعد كل قاعدة</span><i>✦</i><span>ملزمة لكل حصة</span><i>✦</i><span>حضور ودرجات</span><i>✦</i><span>بنك أسئلة</span><i>✦</i>
+      <span>إعراب كلمة بكلمة</span><i>✦</i><span>متابعة أسبوعية</span><i>✦</i><span>امتحان بعد كل قاعدة</span><i>✦</i><span>ملزمة لكل حصة</span><i>✦</i><span>حضور ودرجات</span><i>✦</i><span>بنك أسئلة</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ============ مختبر اللغة ============ -->
+  <section id="lab" class="lab-section" aria-labelledby="lab-title">
+    <div class="container">
+      <div class="lab-head" data-reveal>
+        <span class="lab-eyebrow"><i></i>مختبر اللغة</span>
+        <h2 id="lab-title">أدوات متعمولة <em>للعربي بس</em></h2>
+        <p>مش صور ولا كلام — دوس وجرّب. أربع أدوات بتخلّي القاعدة قدامك، زي ما بتتشرح على السبورة.</p>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="أدوات مختبر اللغة">
+        <button class="lab-tab on" type="button" role="tab" aria-selected="true" data-lab="mu"><b>١</b> المُعرِب</button>
+        <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab="bl"><b>٢</b> كاشف البلاغة</button>
+        <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab="sh"><b>٣</b> مفتاح التشكيل</button>
+        <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab="qz"><b>٤</b> تحدي الهمزة</button>
+      </div>
+
+      <div class="lab-panel on" data-lab="mu" role="tabpanel">
+        <div class="lab-card" data-mu>
+          <p class="lab-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 11.5V6.8a1.8 1.8 0 0 1 3.6 0v3.9"/><path d="M12.6 10.4V5.9a1.8 1.8 0 0 1 3.6 0v4.6"/><path d="M16.2 11V8.2a1.8 1.8 0 0 1 3.6 0V15a6 6 0 0 1-6 6h-1.6a5 5 0 0 1-3.9-1.9L4.5 14a1.8 1.8 0 0 1 2.7-2.4l1.8 1.7"/></svg>
+            دوس على أي كلمة في الجملة، الإعراب بيظهر تحت.
+          </p>
+          <div class="lab-picks" data-mu-picks></div>
+          <div class="lab-sentence" data-mu-sentence></div>
+          <div class="lab-out" data-mu-out></div>
+          <div class="lab-legend">
+            <span><i style="background:#7BC96F"></i>مرفوع</span>
+            <span><i style="background:#F08A6B"></i>منصوب</span>
+            <span><i style="background:#7FB3F0"></i>مجرور</span>
+            <span><i style="background:#C89BF0"></i>مجزوم</span>
+            <span><i style="background:#D9DCC4"></i>حرف</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-panel" data-lab="bl" role="tabpanel">
+        <div class="lab-card" data-bl>
+          <p class="lab-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l2.2 4.9 5.3.6-4 3.6 1.1 5.3L12 14.9 7.4 17.4l1.1-5.3-4-3.6 5.3-.6z"/></svg>
+            دوس على الكلمة الملوّنة، تعرف نوع الصورة البلاغية.
+          </p>
+          <div data-bl-list></div>
+          <div class="lab-out" data-bl-out></div>
+        </div>
+      </div>
+
+      <div class="lab-panel" data-lab="sh" role="tabpanel">
+        <div class="lab-card" data-sh>
+          <p class="lab-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+            شيل التشكيل وحُطّه تاني، وشوف المعنى بيتغيّر إزاي.
+          </p>
+          <p class="lab-shape" data-sh-text></p>
+          <div class="lab-toggle-row">
+            <button class="lab-switch" type="button" data-sh-toggle>شيل التشكيل</button>
+            <span class="lab-hint" style="margin:0">الضبط هو اللي بيحكم على المعنى: «بيته» و«بيتَه» مش حاجة واحدة.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-panel" data-lab="qz" role="tabpanel">
+        <div class="lab-card" data-qz>
+          <p class="lab-hint">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.8c-.8.4-1.2 1.2-1.2 2.2"/><path d="M12 17.5h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            همزة وصل ولا همزة قطع؟ اختار، والسبب بيظهر مع الإجابة.
+          </p>
+          <div class="lab-quiz__word" data-qz-word></div>
+          <div class="lab-quiz__opts">
+            <button class="lab-opt" type="button" data-ans="وصل">همزة وصل</button>
+            <button class="lab-opt" type="button" data-ans="قطع">همزة قطع</button>
+          </div>
+          <p class="lab-quiz__fb" data-qz-fb></p>
+          <div class="lab-quiz__bar"><span data-qz-bar></span><button class="lab-next" type="button" data-qz-next disabled>السؤال اللي بعده</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ STAGES ============ -->
+  <section id="stages" class="section stages-section">
+    <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="stages-head" data-reveal>
+        <div>
+          <span class="eyebrow">المراحل والصفوف</span>
+          <h2>المراحل عندنا</h2>
+        </div>
+        <p>لكل مرحلة منهجها وملزمتها وامتحاناتها، والشرح مبني على اللي الطالب بيدرسه فعلًا.</p>
+      </div>
+      <div class="stage-list stage-list--groups">
+        <section class="stage-group" data-reveal>
+          <h3>المرحلة الثانوية</h3>
+          <ul class="stage-grades">
+            <li><b>أولى ثانوي</b><span>لغة عربية</span></li>
+            <li><b>تالتة ثانوي</b><span>اللغة العربية</span></li>
+          </ul>
+        </section>
+        <section class="stage-group" data-reveal>
+          <h3>المرحلة الإعدادية</h3>
+          <ul class="stage-grades">
+            <li><b>أولى إعدادي</b><span>لغة عربية</span></li>
+            <li><b>تانية إعدادي</b><span>لغة عربية</span></li>
+            <li><b>تالتة إعدادي</b><span>لغة عربية</span></li>
+          </ul>
+        </section>
+      </div>
+      <p class="stages-note" data-reveal>
+        اختار مرحلتك أثناء التسجيل، والمجموعات المتاحة فعليًا بتظهر في <a href="#groups">قسم المجموعات</a>.
+      </p>
+      <ul class="bio-chips bio-chips--bottom">
+        <li><b>4</b> أدوات تفاعلية</li>
+        <li>سبورة من الحصص</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PHYSICISTS ============ -->
+  
+
+  <!-- ============ ABOUT / PHILOSOPHY ============ -->
+  <section id="about" class="section why-section">
+    <span class="ghost-word ghost-word--dark" aria-hidden="true">WHY</span>
+    <div class="container why-grid">
+      <div class="why-copy" data-reveal>
+        <span class="eyebrow eyebrow--light">المنصة بتعمل إيه</span>
+        <h2>المنصة مش بديل الحصة…<br><em>بس بتكمّلها</em></h2>
+        <p>كل حاجة اتشرحت في الحصة موجودة هنا: الملزمة، وإعراب الجملة، والامتحان، ودرجتك. ترجع لها وقت ما تحتاجها، من الموبايل أو الكمبيوتر.</p>
+        <p>وترتيبها حسب مجموعتك وموضوعات المنهج، مش مكتبة مفتوحة تلف فيها وتتوه. اللي خدته في الحصة هو اللي هتلاقيه.</p>
+        <blockquote class="pull-quote">نبدأ من الجملة.</blockquote>
+      </div>
+
+      <div class="why-visual" data-reveal>
+        <ol class="flow">
+          <li>
+            <span class="flow-num">01</span>
+            <div>
+              <b>الفكرة</b>
+              <small>الجملة الأول، وبعدها الإعراب وسببه.</small>
+            </div>
+          </li>
+          <li>
+            <span class="flow-num">02</span>
+            <div>
+              <b>الشرح</b>
+              <small>نقسّم الفكرة لأجزاء صغيرة، وكل جزء بسؤاله.</small>
+            </div>
+          </li>
+          <li>
+            <span class="flow-num">03</span>
+            <div>
+              <b>التطبيق</b>
+              <small>بنعيدها في امتحان قصير، واللي بيغلط بنرجعه معاه.</small>
+            </div>
+          </li>
+        </ol>
+        <div class="flow-foot">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8l7-5 7 5"/></svg>
+          <span>خطة واضحة من أول درس لآخر امتحان</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAB: تجربة تفاعلية ============ -->
+  
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how" class="section how-section">
+    <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <span class="eyebrow">ابدأ من هنا</span>
+        <h2>تلات خطوات وتكون معانا</h2>
+        <p>من غير لف ودوران: حساب، ومحتوى، ومتابعة.</p>
+        <span class="divider" aria-hidden="true"></span>
+      </div>
+      <div class="steps">
+        <article class="step-card" data-reveal>
+          <span class="step-ghost" aria-hidden="true">01</span>
+          <h3>اعمل حسابك</h3>
+          <p>اكتب اسمك ومرحلتك، واختار مجموعتك، وتبقى جوه في دقيقة.</p>
+        </article>
+        <article class="step-card" data-reveal>
+          <span class="step-ghost" aria-hidden="true">02</span>
+          <h3>ادخل على مرحلتك</h3>
+          <p>الملازم والامتحانات بتاعتك في مكان واحد، بترتيب المنهج.</p>
+        </article>
+        <article class="step-card" data-reveal>
+          <span class="step-ghost" aria-hidden="true">03</span>
+          <h3>شوف نتيجتك</h3>
+          <p>حضورك ودرجتك قدامك بعد كل حصة، وتعرف إيه اللي محتاج تراجعه.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ جوه الحصة (السبورة) ============ -->
+  <section id="method" class="section method-section">
+    <span class="ghost-word ghost-word--dark" aria-hidden="true">BOARD</span>
+    <div class="container method-inner">
+      <div class="method-head" data-reveal>
+        <span class="eyebrow eyebrow--light">جوه الحصة</span>
+        <h2>بنشرح إزاي؟ <em>على السبورة</em></h2>
+        <p>كل حصة ليها رسمها وتقسيمها: الفكرة على السبورة، وبعدها الملزمة، وبعدها سؤال يتأكد إنها وصلت.</p>
+      </div>
+
+      <ol class="method-list" data-reveal>
+        <li>
+          <span class="method-num">01</span>
+          <b>جملة واحدة في اللوحة</b>
+          <small>السبورة متقسّمة، وكل لوحة بتخلص فكرة واحدة بعنوانها، مش كلام متواصل.</small>
+        </li>
+        <li>
+          <span class="method-num">02</span>
+          <b>الإعراب الأول</b>
+          <small>الجملة بتتكتب، وتحت كل كلمة إعرابها وسبب الحركة.</small>
+        </li>
+        <li>
+          <span class="method-num">03</span>
+          <b>أسهم بتربط المعنى</b>
+          <small>المبتدأ والخبر، والجملة واللي بعدها: السهم بيوريك مين بيعتمد على مين.</small>
+        </li>
+      </ol>
+
+      <figure class="method-board" data-reveal>
+        <img data-ph="assets/board/session-board.webp" src="assets/ph/white.svg" alt="سبورة الأستاذ محمود بكر في حصة لغة عربية: جملة وإعرابها" width="1100" height="825" loading="lazy" decoding="async">
+        <figcaption>سبورة من حصة حقيقية — الجملة وإعرابها زي ما بتتشرح.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="section features-section">
+    <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <span class="eyebrow">أدوات بتسهّل المذاكرة</span>
+        <h2>المذاكرة بقت أهدى</h2>
+        <p>حاجات صغيرة بتفرق: تعرف تحضر إيه، وتذاكر منه إيه، ونتيجتك كام.</p>
+        <span class="divider" aria-hidden="true"></span>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card" data-reveal>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg>
+          </span>
+          <h3>محتوى مرتب</h3>
+          <p>منهجك مقسّم بالترتيب، مش مبعتر على الجروب.</p>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h5M10 17h5"/></svg>
+          </span>
+          <h3>ملف الحصة</h3>
+          <p>ملف الحصة جاهز للتحميل قبل ما تحتاجه.</p>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9 16l2 2 4-4"/></svg>
+          </span>
+          <h3>حضور ومتابعة</h3>
+          <p>حضرت ولا لأ، ودرجتك كام، قدامك على طول.</p>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          </span>
+          <h3>امتحان قصير</h3>
+          <p>أسئلة قصيرة تقيس فهمك، مش حفظك.</p>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M16 5h3v2a3 3 0 01-3 3M8 5H5v2a3 3 0 003 3"/><path d="M12 13v4M9 21h6M10 21c0-2 1-3 2-4 1 1 2 2 2 4"/></svg>
+          </span>
+          <h3>نقاط ولوحة شرف</h3>
+          <p>كل حصة وكل امتحان بيتحسبلك، والترتيب بيبان.</p>
+        </article>
+        <article class="feature-card feature-card--soon" data-reveal>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-4 3v-6a8 8 0 018-8h1"/><path d="M8 11h8M8 15h5"/></svg>
+          </span>
+          <h3>اسأل بكر <span class="soon-badge">قيد التطوير</span></h3>
+          <p>سؤالك يوصله، وهو بيرد عليك بنفسه.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GROUPS ============ -->
+  <section id="groups" class="section groups-section">
+    <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <span class="eyebrow">المجموعات</span>
+        <h2>اختار مجموعتك</h2>
+        <p>المجموعات المتاحة بتظهر هنا، وبتختارها أثناء التسجيل.</p>
+        <span class="divider" aria-hidden="true"></span>
+      </div>
+      <div id="public-groups" class="group-grid">
+        <div class="loading-card">جاري تحميل المجموعات…</div>
+      </div>
+      <p class="groups-note" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <span data-site="prices-note">مش لاقي مجموعتك؟ اعمل حسابك واختار «بدون مجموعة»، ونتواصل معاك لتحديد المجموعة المناسبة.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ BOOKS ============ -->
+  <section id="books" class="section books-section">
+    <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <span class="eyebrow">الإصدارات</span>
+        <h2>الكتب</h2>
+        <p>أغلفة كتب مستر محمود بكر، والفيديوهات الترويجية ليها.</p>
+        <span class="divider" aria-hidden="true"></span>
+      </div>
+      <div class="books-grid" data-reveal>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-1.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — القلب والرئتين" width="900" height="625" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-2.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — القلب والرئتين" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-3.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — الخلية و DNA" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-4.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — الجمجمة والكبسولة" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+      </div>
+      <div class="books-videos" data-reveal>
+        <figure class="book-video"><video playsinline muted loop preload="none" aria-label="فيديو الكتاب الأول" data-ph-video="assets/books/v-1.mp4" poster="assets/ph/white.svg"></video></figure>
+        <figure class="book-video"><video playsinline muted loop preload="none" aria-label="فيديو الكتاب الثاني" data-ph-video="assets/books/v-2.mp4" poster="assets/ph/white.svg"></video></figure>
+        <figure class="book-video"><video playsinline muted loop preload="none" aria-label="فيديو الكتاب الثالث" data-ph-video="assets/books/v-3.mp4" poster="assets/ph/white.svg"></video></figure>
+        <figure class="book-video"><video playsinline muted loop preload="none" aria-label="فيديو الكتاب الرابع" data-ph-video="assets/books/v-4.mp4" poster="assets/ph/white.svg"></video></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section">
+    <div class="container cta-inner" data-reveal>
+      <div>
+        <span class="eyebrow eyebrow--light">جاهز تبدأ؟</span>
+        <h2>أول درس… وأول خطوة</h2>
+        <p>اعمل حسابك، واختار مرحلتك، وابدأ من أول درس.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-gold btn-lg" href="register.html">سجّل دلوقتي
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
+        </a>
+        
+      </div>
+      
+        <p class="pay-note" data-site="payment-note"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand brand--lockup brand--footer" href="index.html" aria-label="بكر - أ. محمود بكر">
+      <img data-ph="assets/teacher-thumb-88.jpg" class="brand-photo" src="assets/ph/white.svg" alt="مستر محمود بكر" width="40" height="40" style="border-radius:50%;object-fit:cover;width:40px;height:40px;flex:0 0 auto;display:block">
+      <span class="brand-text">
+        <b class="brand-name">بكر</b>
+        <small class="brand-sub">اللغة العربية مش حفظ… دي لغة بتفهمها</small>
+      </span>
+    </a>
+    <nav class="footer-links" aria-label="روابط سريعة">
+      <a href="login.html">تسجيل الدخول</a>
+      <a href="register.html">حساب جديد</a>
+      <a href="#groups">المجموعات</a>
+      <a href="#books">الكتب</a>
+    </nav>
+    <span class="footer-legal">© <span id="year"></span> جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js?v=20261227f"></script>
+<script>
+/* ---------- تحسينات الصفحة الرئيسية فقط (مفيش لمس لمنطق app.js) ---------- */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* شريط تقدم القراءة */
+  var bar = document.querySelector(".scroll-progress span");
+  var wide = window.matchMedia("(min-width: 901px)");
+  var lastAmb = -1;
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ")";
+    /* بارالاكس خفيف لأشكال الخلفية: ديسكتوب فقط، ومش مع تقليل الحركة */
+    if (!reduce && wide.matches) {
+      var y = Math.round(h.scrollTop * 0.05);
+      if (y !== lastAmb) { lastAmb = y; h.style.setProperty("--amb-y", y + "px"); }
+    }
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ظهور تدريجي للأقسام */
+  var targets = document.querySelectorAll("[data-reveal]");
+  if (reduce || !("IntersectionObserver" in window)) {
+    targets.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* لو الصورة الشخصية مش موجودة، يظهر بانل الاسم بشكل مرتب */
+  var stage = document.querySelector("[data-portrait-stage]");
+  var img = document.querySelector("[data-portrait]");
+  if (stage && img) {
+    var markEmpty = function () { stage.classList.add("no-photo"); };
+    if (img.complete && img.naturalWidth === 0) markEmpty();
+    img.addEventListener("error", markEmpty);
+    img.addEventListener("load", function () { stage.classList.remove("no-photo"); });
+  }
+
+  /* زر القائمة في الموبايل: الحالة تتقرأ بعد ما app.js يفتح/يقفل، والقائمة تتقفل مع أي اختيار أو لمسة برة */
+  var toggle = document.querySelector(".menu-toggle");
+  if (toggle) {
+    var siteNav = document.querySelector(".site-header nav");
+    var syncMenu = function () {
+      var isOpen = !!(siteNav && siteNav.classList.contains("open"));
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      toggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "القائمة");
+    };
+    toggle.addEventListener("click", function () { setTimeout(syncMenu, 0); });
+    if (siteNav) {
+      siteNav.addEventListener("click", function (e) {
+        if (e.target.closest("a")) { siteNav.classList.remove("open"); syncMenu(); }
+      });
+    }
+    document.addEventListener("click", function (e) {
+      if (!siteNav || !siteNav.classList.contains("open")) return;
+      if (e.target.closest(".site-header")) return;
+      siteNav.classList.remove("open");
+      syncMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !siteNav || !siteNav.classList.contains("open")) return;
+      siteNav.classList.remove("open");
+      syncMenu();
+      toggle.focus();
+    });
+    syncMenu();
+  }
+
+})();
+</script>
+<script>
+/* ---------- فيديو الهيرو: تحميل عند الوصول، وبديل ثابت ----------
+   الفيديو مش بيتحمّل غير لما الهيرو يبان في الشاشة. لو المتصفح رافض
+   التقليل من الحركة أو الفيديو فشل، بتظهر صورته الشخصية مكانه.
+   مفيش لمس لمنطق app.js. */
+(function () {
+  var clip = document.querySelector(".lesson-clip");
+  if (!clip) return;
+  var frame = clip.closest(".lesson-frame");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function fail() { if (frame) frame.classList.add("is-failed"); }
+  function play() {
+    if (clip.dataset.src && !clip.getAttribute("src")) {
+      clip.setAttribute("src", clip.dataset.src);
+      clip.load();
+    }
+    var p = clip.play();
+    if (p && typeof p.catch === "function") p.catch(fail);
+  }
+
+  clip.addEventListener("error", fail);
+  if (reduce) { if (frame) frame.classList.add("is-static"); return; }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { play(); io.disconnect(); }
+    }, { rootMargin: "200px 0px" });
+    io.observe(clip);
+  } else {
+    play();
+  }
+})();
+</script>
+  </div>
+  
+  <script>
+/* صور وحركة الافتتاحية: مكان واحد بس. سيب القيمة فاضية = العنصر مخفي ومفيش فراغ.
+   heroPoster / bioPoster : صورة ثابتة (webp) بتظهر أول حاجة.
+   heroVideo / bioVideo   : نفس المقاس، بتبدل مكان الصورة لما تكون موجودة ومسموح تشتغل. */
+window.SAWY_STILLS = {
+  heroPoster: "assets/3d/heart-poster-720.jpg",
+  heroPoster2x: "",
+  heroVideo: "",
+  bioPoster: "",
+  bioPoster2x: "",
+  bioVideo: ""
+};
+</script>
+<script src="stills.js?v=20261227b" defer></script>
+<script src="assets/site-auth.js?v=20261225l" defer></script>
+  <script>
+  (function () {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    });
+  })();
+  (function () {
+    var box = document.getElementById('install-prompt');
+    if (!box) return;
+    var yes = document.getElementById('install-yes'), no = document.getElementById('install-no'), evt = null;
+    var KEY = 'sawy_install_dismissed';
+    function dismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault(); evt = e;
+      if (!dismissed()) setTimeout(function () { box.hidden = false; }, 1800);
+    });
+    if (yes) yes.addEventListener('click', function () {
+      box.hidden = true;
+      if (!evt) return;
+      evt.prompt();
+      evt.userChoice && evt.userChoice.catch(function () {});
+      evt = null;
+    });
+    if (no) no.addEventListener('click', function () {
+      box.hidden = true;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+    window.addEventListener('appinstalled', function () {
+      box.hidden = true;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  })();
+  </script>
+  
+  
+  <script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function sync() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-checked", dark ? "true" : "false");
+      btn.setAttribute("aria-label", dark ? "الوضع النهاري" : "الوضع الليلي");
+      if (meta) meta.setAttribute("content", dark ? "#141A0E" : "#1C2413");
+    }
+    sync();
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("sawy-theme", next); } catch (e) {}
+      sync();
+    });
+  })();
+  </script>
+<script>
+(function(){
+  var figs=document.querySelectorAll(".bio-fig");
+  if(!figs.length) return;
+  var ov=document.createElement("div");
+  ov.className="bio-lightbox"; ov.hidden=true;
+  ov.innerHTML='<div class="bio-lightbox__box"><button class="bio-lightbox__x" type="button" aria-label="قفل">×</button><img alt=""><h4></h4><ol></ol></div>';
+  document.body.appendChild(ov);
+  var img=ov.querySelector("img"), h=ov.querySelector("h4"), ol=ov.querySelector("ol");
+  function close(){ ov.hidden=true; document.body.style.overflow=""; }
+  function open(btn){
+    img.src=btn.getAttribute("data-img"); img.alt=btn.getAttribute("data-title");
+    h.textContent=btn.getAttribute("data-title");
+    ol.innerHTML="";
+    (btn.getAttribute("data-key")||"").split("|").forEach(function(n,i){
+      if(!n) return;
+      var li=document.createElement("li");
+      li.innerHTML='<b>'+(i+1)+'</b><span></span>';
+      li.querySelector("span").textContent=n;
+      ol.appendChild(li);
+    });
+    ov.hidden=false; document.body.style.overflow="hidden";
+    ov.querySelector(".bio-lightbox__x").focus();
+  }
+  Array.prototype.forEach.call(figs,function(b){ b.addEventListener("click", function(){ open(b); }); });
+  ov.addEventListener("click", function(e){ if(e.target===ov) close(); });
+  ov.querySelector(".bio-lightbox__x").addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape"&&!ov.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var stage=document.getElementById("hero-stage");
+  if(!stage) return;
+  var frame=stage.querySelector(".hero-stage__embed");
+  if(!frame) return;
+  var loaded=false, timer=null;
+  function live(){
+    if(loaded) return; loaded=true;
+    var src=frame.getAttribute("data-src");
+    if(!src) return;
+    frame.addEventListener("load", function(){ stage.classList.add("is-live"); }, {once:true});
+    frame.src=src;
+  }
+  stage.addEventListener("click", live);
+  stage.addEventListener("touchstart", live, {passive:true});
+  function auto(){
+    var c=navigator.connection||{};
+    if(c.saveData) return;
+    var t=String(c.effectiveType||"").toLowerCase();
+    if(t && t!=="4g" && t!=="5g" && t!=="wifi" && t!=="ethernet") return;
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    live();
+  }
+  function onScroll(){
+    var r=stage.getBoundingClientRect();
+    if(r.top < window.innerHeight*1.2 && r.bottom > -80){ window.removeEventListener("scroll", onScroll); auto(); }
+  }
+  function schedule(){
+    if(timer) return;
+    timer=setTimeout(function(){
+      var r=stage.getBoundingClientRect();
+      if(r.top < window.innerHeight*1.2 && r.bottom > -80) auto();
+      else window.addEventListener("scroll", onScroll, {passive:true});
+    }, 2200);
+  }
+  if(document.readyState==="complete") schedule();
+  else window.addEventListener("load", schedule, {once:true});
+})();
+</script>
+<script>
+(function(){
+  var lab=document.getElementById("lab-inline");
+  if(!lab) return;
+  var toggle=document.getElementById("lab-toggle");
+  var grid=document.getElementById("lab-grid");
+  var more=document.getElementById("lab-more");
+  if(more) more.hidden=false;
+  if(toggle&&grid){
+    toggle.addEventListener("click", function(){
+      grid.hidden=false; if(more) more.hidden=true;
+      grid.scrollIntoView({block:"start",behavior:"smooth"});
+    });
+  }
+  var stages=lab.querySelectorAll(".model-stage");
+  for(var i=0;i<stages.length;i++){(function(stage){
+    var btn=stage.querySelector(".model-stage__play button");
+    if(!btn) return;
+    var loaded=false;
+    btn.addEventListener("click", function(){
+      if(loaded) return; loaded=true;
+      stage.classList.add("is-loading");
+      var frame=document.createElement("iframe");
+      frame.src=stage.getAttribute("data-src");
+      frame.title="موديل ثلاثي الأبعاد";
+      frame.allow="autoplay; fullscreen; xr-spatial-tracking";
+      frame.setAttribute("allowfullscreen","");
+      var ok=false;
+      frame.addEventListener("load", function(){ ok=true; stage.classList.remove("is-loading"); });
+      frame.addEventListener("error", function(){ stage.classList.remove("is-loading"); stage.classList.add("is-failed"); });
+      stage.appendChild(frame);
+      setTimeout(function(){ if(!ok){ stage.classList.remove("is-loading"); stage.classList.add("is-failed"); if(frame.parentNode) frame.parentNode.removeChild(frame);} },12000);
+    });
+  })(stages[i]);}
+})();
+</script>
+<script src="arabic-lab.js?v=1" defer></script>
+</body>
+</html>

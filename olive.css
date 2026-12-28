@@ -1,0 +1,472 @@
+/* ==========================================================================
+   لغة تصميم مستوحاة من مرجع أ. الجوهري: أخضر زيتوني + لموني + كروت بيضا مدورة.
+   بيتحمّل بعد landing.css فبيغلب عليه.
+   ========================================================================== */
+
+:root{
+  --ol-olive:#466732;
+  --ol-olive-deep:#33501F;
+  --ol-olive-soft:#5B7F42;
+  --ol-lime:#C6D122;
+  --ol-lime-soft:#E7EDB6;
+  --ol-cream:#F7F8EF;
+  --ink:#10140C;
+  --muted:#5F6D4E;
+  --ol-orange:#F5A65B;
+  --line:#E6E9D8;
+
+  /* متغيرات الموقع القديمة */
+  --navy:var(--ol-olive);
+  --gold:var(--ol-lime);
+  --gold2:var(--ol-lime);
+  --gold-2:var(--ol-lime-soft);
+  --gold-deep:var(--ol-olive-deep);
+  --ink-2:var(--ink);
+  --hair:var(--line);
+}
+
+/* ---------- الأساس ---------- */
+body[data-page="home"]{background:#fff;color:var(--ink)}
+body[data-page="home"] .section{padding-block:clamp(46px,6vw,84px)}
+body[data-page="home"] .section-heading{text-align:center;margin:0 auto clamp(26px,4vw,44px);max-width:640px}
+body[data-page="home"] .section-heading h2{font-size:clamp(26px,3.6vw,40px);font-weight:900;letter-spacing:-.8px;line-height:1.35;color:var(--ink);margin:10px 0 10px}
+body[data-page="home"] .section-heading p{color:var(--muted);font-size:14px;line-height:1.95;margin:0 auto;max-width:520px}
+body[data-page="home"] .eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;color:var(--ol-olive-deep);
+  background:var(--ol-lime-soft);border-radius:999px;padding:6px 14px;letter-spacing:0;
+}
+body[data-page="home"] .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ol-olive)}
+
+/* ---------- الهيدر ---------- */
+body[data-page="home"] .site-header{
+  position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);
+  height:72px;padding-inline:max(18px,calc((100% - 1180px)/2));
+}
+body[data-page="home"] .brand{color:var(--ink)}
+body[data-page="home"] .brand small{color:var(--muted)}
+body[data-page="home"] .brand-mark{background:var(--ol-olive);color:var(--ol-lime);border-radius:14px;box-shadow:none}
+body[data-page="home"] .site-header nav a{color:var(--muted);font-weight:800;font-size:13.5px}
+body[data-page="home"] .site-header nav a:hover{color:var(--ol-olive)}
+
+/* ---------- الأزرار ---------- */
+body[data-page="home"] .btn{border-radius:999px;font-weight:900;border:1px solid transparent}
+body[data-page="home"] .btn-gold{background:var(--ol-lime);color:var(--ink);box-shadow:none}
+body[data-page="home"] .btn-gold:hover{filter:none;background:#d3de38;transform:translateY(-1px)}
+body[data-page="home"] .btn-outline{background:#fff;border-color:var(--ol-olive);color:var(--ol-olive)}
+body[data-page="home"] .btn-outline:hover{background:var(--ol-olive);color:#fff;transform:none}
+body[data-page="home"] .btn-ghost{background:var(--ol-cream);color:var(--ol-olive-deep)}
+body[data-page="home"] .btn-lg{padding:14px 30px;font-size:14.5px}
+body[data-page="home"] .theme-toggle{border-radius:999px}
+
+/* ---------- الهيرو ---------- */
+body[data-page="home"] .brand-anim{
+  position:relative;overflow:hidden;background:var(--ol-olive);color:#fff;
+  padding-block:clamp(30px,5vw,56px) clamp(30px,5vw,54px);
+}
+body[data-page="home"] .brand-anim::before{           /* الشكل العضوي ورا الصورة */
+  content:"";position:absolute;inset-block:-30% -10%;inset-inline-start:-12%;
+  width:min(760px,86vw);aspect-ratio:1;
+  background:radial-gradient(circle at 42% 40%,rgba(198,209,34,.55),rgba(70,103,50,0) 62%);
+  border-radius:46% 54% 58% 42%/48% 42% 58% 52%;
+  filter:blur(2px);pointer-events:none;
+}
+body[data-page="home"] .brand-anim::after{
+  content:"";position:absolute;inset:auto -10% -34% -10%;height:44%;
+  background:radial-gradient(60% 100% at 50% 0%,rgba(0,0,0,.18),transparent 70%);pointer-events:none;
+}
+body[data-page="home"] .brand-anim__grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:center}
+body[data-page="home"] .brand-anim__media{order:2}
+body[data-page="home"] .brand-anim__media img{border-radius:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+body[data-page="home"] .hero-brand{display:block}
+body[data-page="home"] .hero-brand b{font-size:15px;color:var(--ol-lime);font-weight:900}
+body[data-page="home"] .hero-brand-sub{display:block;color:rgba(255,255,255,.78);font-size:12.5px;margin-top:4px}
+body[data-page="home"] .hero-copy h1{
+  font-size:clamp(30px,4.6vw,52px);line-height:1.3;font-weight:900;letter-spacing:-1px;
+  color:#fff;-webkit-text-fill-color:#fff;-webkit-text-stroke:0;margin:14px 0 12px;text-shadow:none;
+}
+body[data-page="home"] .hero-copy h1 em{color:var(--ol-lime);font-style:normal;-webkit-text-fill-color:var(--ol-lime)}
+body[data-page="home"] .hero-lead{color:rgba(255,255,255,.86);font-size:14.5px;line-height:2.05;max-width:520px;margin:0 0 20px}
+body[data-page="home"] .hero-actions{gap:10px;flex-wrap:wrap}
+body[data-page="home"] .hero-actions .btn-gold{background:var(--ol-orange);color:#20160A}
+body[data-page="home"] .hero-actions .btn-gold:hover{background:#f7b273}
+body[data-page="home"] .hero-actions .btn-outline{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+body[data-page="home"] .hero-actions .btn-outline:hover{background:rgba(255,255,255,.14);color:#fff}
+body[data-page="home"] .hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+body[data-page="home"] .hero-facts .fact-pill{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;
+  border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px;
+}
+body[data-page="home"] .hero-facts .fact-pill svg{color:var(--ol-lime)}
+
+/* ---------- المراحل ---------- */
+body[data-page="home"] .stages-section{background:#fff}
+body[data-page="home"] .stage-list{grid-template-columns:repeat(4,1fr);gap:16px}
+body[data-page="home"] .stage-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 20px 40px -34px rgba(16,20,12,.55);padding:0;
+}
+body[data-page="home"] .stage-photo{aspect-ratio:4/3;border-radius:0;background:var(--ol-lime-soft)}
+body[data-page="home"] .stage-body{padding:14px 16px 18px;display:block}
+body[data-page="home"] .stage-body b{display:block;font-size:16px;font-weight:900;color:var(--ink)}
+body[data-page="home"] .stage-body small{display:block;color:var(--ol-olive);font-size:12.5px;font-weight:800;margin-top:3px}
+body[data-page="home"] .stage-num{
+  position:absolute;top:12px;inset-inline-end:12px;background:rgba(255,255,255,.92);color:var(--ol-olive-deep);
+  border-radius:999px;width:34px;height:34px;display:grid;place-items:center;font-size:12px;font-weight:900;
+}
+body[data-page="home"] .hall-band{border-radius:24px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+body[data-page="home"] .hall-band figcaption{background:var(--ol-cream);color:var(--muted);font-weight:800;font-size:12.5px;padding:12px 16px}
+
+/* ---------- قسم المنصة (كان غامق) ---------- */
+body[data-page="home"] .why-section{
+  background:var(--ol-cream);color:var(--ink);border-block:1px solid var(--line);
+}
+body[data-page="home"] .why-section::after{display:none}
+body[data-page="home"] .why-copy h2{color:var(--ink);font-size:clamp(24px,3.2vw,36px);font-weight:900;letter-spacing:-.7px}
+body[data-page="home"] .why-copy h2 em{color:var(--ol-olive);font-style:normal}
+body[data-page="home"] .why-copy p{color:var(--muted);font-size:14px;line-height:2.05}
+body[data-page="home"] .pull-quote{color:var(--ol-olive-deep);border-inline-start-color:var(--ol-lime);font-weight:900}
+body[data-page="home"] .flow{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 40px -34px rgba(16,20,12,.5);padding:6px 22px}
+body[data-page="home"] .flow li{border-bottom:1px dashed var(--line)}
+body[data-page="home"] .flow b{color:var(--ink);font-size:15px}
+body[data-page="home"] .flow small{color:var(--muted);font-size:12.5px}
+body[data-page="home"] .flow-num{background:var(--ol-lime-soft);color:var(--ol-olive-deep);border:0;font-weight:900}
+body[data-page="home"] .flow-foot{color:var(--ol-olive)}
+
+/* ---------- الخطوات ---------- */
+body[data-page="home"] .how-section{background:#fff}
+body[data-page="home"] .step-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 40px -34px rgba(16,20,12,.5)}
+body[data-page="home"] .step-card h3{color:var(--ink);font-weight:900}
+body[data-page="home"] .step-card p{color:var(--muted)}
+body[data-page="home"] .step-ghost{color:var(--ol-lime-soft);-webkit-text-fill-color:var(--ol-lime-soft);-webkit-text-stroke:0}
+
+/* ---------- طريقة الشرح ---------- */
+body[data-page="home"] .method-section{background:var(--ol-cream)}
+body[data-page="home"] .method-list li{background:#fff;border:1px solid var(--line);border-radius:20px}
+body[data-page="home"] .method-list b{color:var(--ink)}
+body[data-page="home"] .method-list small{color:var(--muted)}
+
+/* ---------- الجاليري ---------- */
+body[data-page="home"] .gallery-section{background:#fff}
+body[data-page="home"] .sample-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 40px -34px rgba(16,20,12,.5)}
+body[data-page="home"] .sample-card b{color:var(--ink)}
+body[data-page="home"] .sample-card small{color:var(--muted)}
+
+/* ---------- المميزات ---------- */
+body[data-page="home"] .features-section{background:var(--ol-cream)}
+body[data-page="home"] .feature-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 40px -34px rgba(16,20,12,.45)}
+body[data-page="home"] .feature-card h3{color:var(--ink);font-weight:900;font-size:15.5px}
+body[data-page="home"] .feature-card p{color:var(--muted)}
+body[data-page="home"] .feature-icon{background:var(--ol-lime-soft);color:var(--ol-olive-deep);border-radius:14px}
+
+/* ---------- المجموعات ---------- */
+body[data-page="home"] .groups-section{background:#fff}
+body[data-page="home"] .group-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 40px -34px rgba(16,20,12,.45)}
+body[data-page="home"] .groups-note{background:var(--ol-cream);border:1px solid var(--line);border-radius:18px;color:var(--muted)}
+body[data-page="home"] .groups-note svg{color:var(--ol-olive)}
+
+/* ---------- الختام ---------- */
+body[data-page="home"] .cta-section{
+  background:var(--ol-olive);border-radius:28px;
+  background-image:radial-gradient(700px 380px at 88% 0%,rgba(198,209,34,.35),transparent 66%);
+}
+body[data-page="home"] .cta-section h2{color:#fff;font-weight:900}
+body[data-page="home"] .cta-section p{color:rgba(255,255,255,.82)}
+body[data-page="home"] .cta-section .eyebrow{background:rgba(255,255,255,.14);color:#fff}
+body[data-page="home"] .cta-section .btn-gold{background:var(--ol-orange);color:#20160A}
+
+/* ---------- الفوتر ---------- */
+body[data-page="home"] .site-footer{background:#fff;border-top:1px solid var(--line);color:var(--ink)}
+body[data-page="home"] .site-footer a{color:var(--muted)}
+body[data-page="home"] .site-footer a:hover{color:var(--ol-olive)}
+
+/* ---------- شريط التثبيت ---------- */
+body[data-page="home"] .install-prompt{background:var(--ol-olive-deep);border:0;border-radius:16px;color:#fff}
+body[data-page="home"] .install-prompt .btn{background:var(--ol-lime);color:var(--ink)}
+
+/* ---------- الموبايل ---------- */
+@media (max-width:1000px){
+  body[data-page="home"] .brand-anim__grid{grid-template-columns:1fr}
+  body[data-page="home"] .brand-anim__media{order:-1}
+  body[data-page="home"] .brand-anim__media img{border-radius:20px}
+  body[data-page="home"] .stage-list{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  body[data-page="home"] .stage-list{grid-template-columns:1fr}
+  body[data-page="home"] .site-header{height:64px}
+  body[data-page="home"] .hero-copy h1{font-size:30px}
+  body[data-page="home"] .cta-section{border-radius:22px}
+}
+
+/* ---------- تثبيت عنوان الهيرو ---------- */
+body[data-page="home"] #hero-title{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:0!important;
+  background:none!important;text-shadow:none!important;font-weight:900;
+}
+body[data-page="home"] #hero-title em{
+  color:var(--ol-lime)!important;-webkit-text-fill-color:var(--ol-lime)!important;
+  background:none!important;-webkit-text-stroke:0!important;
+}
+body[data-page="home"] #hero-title em::after{display:none}
+
+@media (max-width:1000px){
+  body[data-page="home"] .brand-anim__media{order:0}
+  body[data-page="home"] .brand-anim__media img{max-height:420px;object-fit:cover;object-position:center 22%}
+}
+
+/* ---------- خلفيات الأقسام ---------- */
+body[data-page="home"] .why-section{background-color:var(--ol-cream)!important;background-image:none!important}
+body[data-page="home"] .method-section{background-color:var(--ol-cream)!important;background-image:none!important}
+body[data-page="home"] .features-section{background-color:#fff!important;background-image:none!important}
+body[data-page="home"] .stages-section,body[data-page="home"] .how-section,
+body[data-page="home"] .gallery-section,body[data-page="home"] .groups-section{
+  background-color:#fff!important;background-image:none!important;
+}
+body[data-page="home"] .brand-anim__media img{border-radius:26px!important;box-shadow:0 34px 70px -34px rgba(0,0,0,.65)!important}
+body[data-page="home"] .stage-photo img{object-position:center 22%}
+
+/* ---------- شريط الكلمات ---------- */
+body[data-page="home"] .ticker{background:var(--ol-olive-deep)!important;color:#fff}
+body[data-page="home"] .ticker span,body[data-page="home"] .ticker b{color:rgba(255,255,255,.9)!important}
+body[data-page="home"] .ticker i{color:var(--ol-lime)!important}
+body[data-page="home"] .scroll-progress span{background:var(--ol-lime)!important}
+
+/* ---------- عناوين قسم الطريقة ---------- */
+body[data-page="home"] .method-head h2,
+body[data-page="home"] .method-inner h2{
+  color:var(--ol-ink)!important;-webkit-text-fill-color:var(--ol-ink)!important;
+  background:none!important;-webkit-text-stroke:0!important;text-shadow:none!important;
+  font-weight:900;letter-spacing:-.7px;
+}
+body[data-page="home"] .method-head p,body[data-page="home"] .method-inner p{color:var(--ol-muted)!important}
+body[data-page="home"] .stages-head h2,body[data-page="home"] .why-copy h2{letter-spacing:-.7px}
+body[data-page="home"] .stages-head{text-align:center;margin-inline:auto}
+
+/* ---------- الجاليري ٣ في السطر ---------- */
+@media (min-width:900px){
+  body[data-page="home"] .gallery-grid--covers{grid-template-columns:repeat(3,1fr);gap:18px}
+  body[data-page="home"] .gallery-grid--covers .gallery-card:last-child{grid-column:auto}
+  body[data-page="home"] .hall-band{max-height:420px}
+  body[data-page="home"] .hall-band img{height:420px;object-fit:cover}
+}
+
+/* ---------- تهدية الزخارف ---------- */
+body[data-page="home"] .amb{opacity:.5}
+body[data-page="home"] .ghost-word{opacity:.5}
+
+/* ---------- شارة الصورة ---------- */
+body[data-page="home"] .hall-band figcaption b,
+body[data-page="home"] .hall-band .band-chip{background:var(--ol-olive);color:#fff}
+body[data-page="home"] .stages-note{color:var(--ol-muted);text-align:center;display:block;margin-top:14px}
+
+/* ---------- أسماء مختصرة ---------- */
+:root{
+  --ol-ink:#10140C;
+  --ol-muted:#5F6D4E;
+  --ol-line:#E6E9D8;
+  --ol-olive:#466732;
+  --ol-olive-deep:#33501F;
+  --ol-olive-soft:#5B7F42;
+  --ol-lime:#C6D122;
+  --ol-lime-soft:#E7EDB6;
+  --ol-cream:#F7F8EF;
+  --ol-orange:#F5A65B;
+}
+/* ---------- الفوتر ---------- */
+body[data-page="home"] .site-footer .brand-name,
+body[data-page="home"] .site-footer .brand b{color:var(--ol-ink)!important}
+body[data-page="home"] .site-footer .brand-sub{color:var(--ol-muted)!important}
+body[data-page="home"] .site-footer .brand-mark{background:transparent}
+
+/* ---------- نص اللوجو ---------- */
+body[data-page="home"] .brand-name,
+body[data-page="home"] .brand-text b,
+body[data-page="home"] .brand--footer .brand-name,
+body[data-page="home"] .brand-sub,
+body[data-page="home"] .brand--footer small,
+body[data-page="home"] .footer-legal{
+  -webkit-text-fill-color:currentColor!important;background:none!important;
+}
+body[data-page="home"] .site-footer .brand-name,
+body[data-page="home"] .site-footer .brand-text b{color:var(--ol-ink)!important}
+body[data-page="home"] .site-footer .brand-sub,
+body[data-page="home"] .site-footer .brand-text small{color:var(--ol-muted)!important}
+body[data-page="home"] .site-footer .footer-legal{color:var(--ol-muted)!important}
+body[data-page="home"] .site-footer .footer-links a{color:var(--ol-muted)!important}
+body[data-page="home"] .site-footer .footer-links a:hover{color:var(--ol-olive)!important}
+
+/* ---------- حالة المجموعات الفاضية ---------- */
+body[data-page="home"] .loading-card,
+body[data-page="home"] .group-grid .empty-card{
+  background:var(--ol-cream)!important;border:1px dashed #C9D2AE!important;border-radius:20px!important;
+  color:var(--ol-muted)!important;padding:30px 20px!important;
+}
+
+/* ---------- صفحات الدخول والتسجيل ---------- */
+body.auth-page{background:var(--ol-cream)!important;background-image:none!important}
+body.auth-page .btn-gold{color:var(--ol-ink)!important}
+body.auth-page .auth-card{border-radius:24px;box-shadow:0 26px 60px -40px rgba(16,20,12,.6)}
+body.auth-page .auth-card h1{color:var(--ol-ink)}
+body.auth-page .eyebrow{color:var(--ol-olive-deep)}
+body.auth-page a{color:var(--ol-olive)}
+body.auth-page .auth-switch a,body.auth-page .auth-card a[href]{color:var(--ol-olive-deep);font-weight:900}
+body.auth-page .form-stack input:focus,body.auth-page .form-stack select:focus{border-color:var(--ol-lime);box-shadow:0 0 0 3px rgba(198,209,34,.28)}
+body.auth-page .auth-aside{background:var(--ol-olive);border-radius:26px}
+
+/* ---------- عام: أي زر لموني بنص غامق ---------- */
+.btn-gold{color:var(--ol-ink)}
+
+/* ---------- الوضع الليلي ---------- */
+html[data-theme="dark"] body[data-page="home"]{background:#12170D;color:#EFF3E2}
+html[data-theme="dark"] body[data-page="home"] .site-header{background:#171D11;border-bottom-color:#2A3320}
+html[data-theme="dark"] body[data-page="home"] .brand-name,
+html[data-theme="dark"] body[data-page="home"] .brand-text b{color:#F2F5E6!important}
+html[data-theme="dark"] body[data-page="home"] .brand-sub,
+html[data-theme="dark"] body[data-page="home"] .brand-text small{color:#A9B796!important}
+html[data-theme="dark"] body[data-page="home"] .site-header nav a{color:#C3CDB2}
+html[data-theme="dark"] body[data-page="home"] .site-header nav a:hover{color:#C6D122}
+html[data-theme="dark"] body[data-page="home"] .btn-ghost{background:#222A1A;color:#EFF3E2}
+html[data-theme="dark"] body[data-page="home"] .btn-outline{background:transparent;border-color:#4B6338;color:#C6D122}
+html[data-theme="dark"] body[data-page="home"] .stages-section,
+html[data-theme="dark"] body[data-page="home"] .how-section,
+html[data-theme="dark"] body[data-page="home"] .gallery-section,
+html[data-theme="dark"] body[data-page="home"] .groups-section,
+html[data-theme="dark"] body[data-page="home"] .features-section,
+html[data-theme="dark"] body[data-page="home"] .site-footer{background-color:#12170D!important;background-image:none!important;border-color:#2A3320!important}
+html[data-theme="dark"] body[data-page="home"] .why-section,
+html[data-theme="dark"] body[data-page="home"] .method-section{background-color:#171D11!important;background-image:none!important;border-color:#2A3320!important}
+html[data-theme="dark"] body[data-page="home"] .stage-card,
+html[data-theme="dark"] body[data-page="home"] .step-card,
+html[data-theme="dark"] body[data-page="home"] .feature-card,
+html[data-theme="dark"] body[data-page="home"] .gallery-card,
+html[data-theme="dark"] body[data-page="home"] .flow,
+html[data-theme="dark"] body[data-page="home"] .method-list li,
+html[data-theme="dark"] body[data-page="home"] .group-card{
+  background:#1B2214!important;border-color:#2C3522!important;box-shadow:none!important;
+}
+html[data-theme="dark"] body[data-page="home"] .stage-body b,
+html[data-theme="dark"] body[data-page="home"] .step-card h3,
+html[data-theme="dark"] body[data-page="home"] .feature-card h3,
+html[data-theme="dark"] body[data-page="home"] .gallery-card b,
+html[data-theme="dark"] body[data-page="home"] .flow b,
+html[data-theme="dark"] body[data-page="home"] .method-list b,
+html[data-theme="dark"] body[data-page="home"] .section-heading h2,
+html[data-theme="dark"] body[data-page="home"] .method-head h2,
+html[data-theme="dark"] body[data-page="home"] .why-copy h2,
+html[data-theme="dark"] body[data-page="home"] .welcome-row h1{color:#F2F5E6!important;-webkit-text-fill-color:#F2F5E6!important}
+html[data-theme="dark"] body[data-page="home"] .section-heading p,
+html[data-theme="dark"] body[data-page="home"] .step-card p,
+html[data-theme="dark"] body[data-page="home"] .feature-card p,
+html[data-theme="dark"] body[data-page="home"] .gallery-card small,
+html[data-theme="dark"] body[data-page="home"] .flow small,
+html[data-theme="dark"] body[data-page="home"] .method-list small,
+html[data-theme="dark"] body[data-page="home"] .why-copy p,
+html[data-theme="dark"] body[data-page="home"] .stages-note,
+html[data-theme="dark"] body[data-page="home"] .footer-legal,
+html[data-theme="dark"] body[data-page="home"] .footer-links a{color:#AEB9A0!important}
+html[data-theme="dark"] body[data-page="home"] .stage-body small{color:#C6D122!important}
+html[data-theme="dark"] body[data-page="home"] .eyebrow{background:#26301C;color:#D6E070}
+html[data-theme="dark"] body[data-page="home"] .loading-card{background:#1B2214!important;border-color:#3A4630!important;color:#AEB9A0!important}
+html[data-theme="dark"] body[data-page="home"] .hall-band figcaption{background:#1B2214;color:#AEB9A0}
+html[data-theme="dark"] body[data-page="home"] .install-prompt{background:#1B2214;color:#EFF3E2}
+html[data-theme="dark"] body[data-page="home"] .theme-toggle{background:#222A1A;border-color:#3A4630}
+
+/* ---------- منع زخارف الأقسام من التسرب على القسم اللي فوقها ---------- */
+body[data-page="home"] .section{overflow:hidden}
+body[data-page="home"] .amb{inset-block:0}
+
+/* ---------- صورة الهيرو مقطوعة على الزيتوني زي المرجع ---------- */
+body[data-page="home"] .brand-anim__media{align-self:end;align-items:flex-end;margin-block-end:calc(-1 * clamp(30px,5vw,54px))}
+body[data-page="home"] .brand-anim__media .hero-figure{
+  width:auto;height:auto;max-width:100%;max-height:min(620px,74vh);
+  object-fit:contain;object-position:bottom;border-radius:0;box-shadow:none;
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.42));
+}
+@media (max-width:1000px){
+  body[data-page="home"] .brand-anim__media{margin-block-end:calc(-1 * clamp(30px,5vw,54px))}
+  body[data-page="home"] .brand-anim__media .hero-figure{max-height:min(430px,52vh)}
+}
+
+/* ---------- زخارف الأقسام: تتلاشى عند الحدود، ومن غير حروف لاتينية سايبة ---------- */
+body[data-page="home"] .amb{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+}
+body[data-page="home"] .amb::after{display:none}
+
+/* الصورة المقطوعة: من غير كارت ولا ظل مستطيل (تغليب على قواعد الكارت القديمة) */
+body[data-page="home"] .brand-anim__media .hero-figure{
+  border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;object-fit:contain!important;object-position:bottom center!important;
+}
+
+/* ---------- كلمة BIOLOGY في باند الختام تبان كاملة جوه الباند ---------- */
+body[data-page="home"] .cta-section{overflow:hidden}
+body[data-page="home"] .cta-section::before{
+  bottom:6px!important;font-size:clamp(52px,6.4vw,96px)!important;opacity:.16!important;
+}
+
+/* ---------- الوضع الليلي: الهيرو وباند الختام يفضلوا زيتوني، والنصوص تبان ---------- */
+html[data-theme="dark"] body[data-page="home"] .brand-anim{
+  background-color:#3C5A2B!important;background-image:none!important;
+}
+html[data-theme="dark"] body[data-page="home"] .brand-anim::after{background-image:none!important}
+html[data-theme="dark"] body[data-page="home"] .cta-section{
+  background-color:#3C5A2B!important;
+  background-image:radial-gradient(700px 380px at 88% 0%,rgba(198,209,34,.26),transparent 66%)!important;
+}
+html[data-theme="dark"] body[data-page="home"] .section h2,
+html[data-theme="dark"] body[data-page="home"] .section h3,
+html[data-theme="dark"] body[data-page="home"] .stages-head h2,
+html[data-theme="dark"] body[data-page="home"] .groups-section h2,
+html[data-theme="dark"] body[data-page="home"] .groups-section h3{
+  color:#F2F5E6!important;-webkit-text-fill-color:#F2F5E6!important;
+}
+html[data-theme="dark"] body[data-page="home"] .stages-head p,
+html[data-theme="dark"] body[data-page="home"] .section-heading p,
+html[data-theme="dark"] body[data-page="home"] .section p{color:#B9C5A6!important}
+html[data-theme="dark"] body[data-page="home"] .groups-note{
+  background:#1B2214!important;color:#B9C5A6!important;border-color:#3A4630!important;
+}
+
+/* هيرو من غير بورتريه: عمود واحد، والنص في النص على الديسكتوب */
+body[data-page="home"] .brand-anim__grid--copy-only{grid-template-columns:1fr}
+@media (min-width:901px){
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-copy{max-width:900px;margin-inline:auto;text-align:center}
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-brand{display:inline-flex;text-align:right}
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-lead{margin-inline:auto}
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-actions,
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-facts{justify-content:center}
+}
+
+/* لوحة الدخول من غير صورة: خلفية زيتوني والنص واضح */
+body.auth-page .auth-aside--text{background:linear-gradient(160deg,#466732 0%,#33501F 100%)}
+body.auth-page .auth-aside--text .eyebrow{color:#E7EDB6}
+
+/* ==========================================================================
+   الوضع النهاري: الهيرو فاتح فعلاً (كريمي) وفرقه واضح عن الوضع الليلي
+   ========================================================================== */
+html:not([data-theme="dark"]) body[data-page="home"] .brand-anim{
+  background:linear-gradient(180deg,#F8F9F1 0%,#E9EFC9 100%)!important;
+  color:#141A0E!important;
+}
+html:not([data-theme="dark"]) body[data-page="home"] .brand-anim::after{background-image:none!important}
+html:not([data-theme="dark"]) body[data-page="home"] .brand-anim::before{
+  background:radial-gradient(circle at 42% 40%,rgba(198,209,34,.45),rgba(198,209,34,0) 62%);
+}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-brand b{color:#33501F}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-brand-sub{color:#4A553D}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-copy h1{color:#141A0E;-webkit-text-fill-color:#141A0E}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-copy h1 em{color:#4F6B1E;-webkit-text-fill-color:#4F6B1E}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-lead{color:#3E4A33}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-actions .btn-outline{background:#fff;border-color:rgba(28,36,19,.28);color:#33501F}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-actions .btn-outline:hover{background:#EEF2DC;color:#33501F}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-facts .fact-pill{background:#fff;border-color:rgba(28,36,19,.14);color:#1C2413}
+html:not([data-theme="dark"]) body[data-page="home"] .hero-facts .fact-pill svg{color:#5C7A24}
+html:not([data-theme="dark"]) body[data-page="home"] #hero-title{color:#141A0E!important;-webkit-text-fill-color:#141A0E!important}
+html:not([data-theme="dark"]) body[data-page="home"] #hero-title em{color:#4F6B1E!important;-webkit-text-fill-color:#4F6B1E!important}
+
+/* بلوك البراند في الهيرو: صورة + الاسم في سطر واحد */
+body[data-page="home"] .hero-brand--photo{display:flex!important;flex-direction:row;align-items:center;gap:11px;padding-inline-start:0}
+body[data-page="home"] .hero-brand--photo::before{display:none}
+body[data-page="home"] .hero-brand--photo .hero-brand__text{display:flex;flex-direction:column;text-align:right}
+body[data-page="home"] .hero-brand--photo .hero-brand-sub{margin-top:3px}

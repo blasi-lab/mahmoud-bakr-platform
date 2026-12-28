@@ -1,0 +1,27 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إنشاء حساب | أ. محمود بكر</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261228e"><link rel="stylesheet" href="olive.css?v=20261228e"><style>
+/* توحيد لغة التصميم مع لوحة التحكم */
+.auth-page{
+  --hair:rgba(28,36,19,.10); --r-card:18px; --r-ctl:11px;
+  --sh-1:0 1px 2px rgba(28,36,19,.05);
+  --sh-2:0 2px 4px rgba(28,36,19,.04),0 12px 28px -12px rgba(28,36,19,.16);
+  --sh-3:0 18px 40px -18px rgba(28,36,19,.28);
+  background:
+    radial-gradient(1200px 420px at 88% -140px,rgba(198,209,34,.10),transparent 70%),
+    radial-gradient(900px 380px at 0% -120px,rgba(28,36,19,.055),transparent 70%),
+    #E7EDB6;
+}
+.auth-page .auth-card{
+  border-radius:18px; border-color:rgba(28,36,19,.10);
+  box-shadow:0 2px 4px rgba(28,36,19,.04),0 12px 28px -12px rgba(28,36,19,.16);
+}
+.auth-page .auth-aside{border-radius:18px;box-shadow:0 18px 40px -18px rgba(28,36,19,.28)}
+.auth-page .auth-card h1{color:#141A0E;font-weight:800;letter-spacing:-.01em}
+.auth-page .auth-aside h2{color:#fff;font-weight:800;letter-spacing:-.01em}
+.auth-page .eyebrow{color:#33501F}
+.auth-page .muted,.auth-page .auth-card>.muted,.auth-page .auth-switch{color:#4A553D;font-size:12.5px;line-height:1.75}
+.auth-page .form-stack label{font-size:11.5px;color:#10140C}
+.auth-page .form-stack input,.auth-page .form-stack select{border-radius:11px;border-color:rgba(28,36,19,.10)}
+.auth-page .btn{border-radius:11px}
+.auth-page .back-home{color:#4A553D}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/ph/white.svg"><link rel="icon" type="image/svg+xml" href="assets/ph/white.svg"><link rel="apple-touch-icon" href="assets/ph/white-180.png"><link rel="icon" type="image/svg+xml" href="assets/ph/white.svg"><link rel="icon" type="image/svg+xml" href="assets/ph/white.svg"><link rel="icon" type="image/svg+xml" href="assets/ph/white.svg"><meta name="theme-color" content="#466732"></head><body data-page="register" class="auth-page"><main class="auth-layout"><a class="back-home" href="index.html">→ الرئيسية</a><section class="auth-card"><a class="brand auth-brand" href="index.html"><img data-ph="assets/teacher-thumb-88.jpg" class="brand-photo" src="assets/ph/white.svg" alt="مستر محمود بكر" width="40" height="40" style="border-radius:50%;object-fit:cover;width:40px;height:40px;flex:0 0 auto;display:block"><span>بكر<small>اللغة العربية مش حفظ… دي لغة بتفهمها</small></span></a><span class="eyebrow">انضم لينا</span><h1>أنشئ حسابك</h1><p class="muted">سجّل بياناتك علشان تتابع مجموعتك ومحتواك الدراسي.</p><form id="register-form" class="form-stack"><label>الاسم بالكامل<input name="name" required placeholder="اكتب اسمك بالكامل"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label><label>البريد الإلكتروني<input name="email" type="email" required placeholder="name@example.com"></label><label>كلمة المرور<input name="password" type="password" minlength="8" required placeholder="8 أحرف على الأقل"></label><label>المجموعة<select name="group_id" id="register-group"><option value="">اختار المجموعة (اختياري)</option></select></label><button class="btn btn-gold btn-full" type="submit">إنشاء الحساب</button><p class="form-message" id="register-message"></p></form><p class="auth-switch">عندك حساب بالفعل؟ <a href="login.html">ادخل من هنا</a></p></section><aside class="auth-aside auth-aside--text"><div><span class="eyebrow">أهلاً بيك</span><h2>اللغة العربية اللي بتشوفها…<br>مش اللي بتحفظها.</h2></div></aside></main><div id="toast" class="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261227f"></script></body></html>
