@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان تجريبي في اللغة العربية | أ. محمود بكر</title>
+<meta name="description" content="امتحان تجريبي قصير في النحو والبلاغة والإملاء — تصحيح فوري وسبب لكل إجابة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261228e"><link rel="stylesheet" href="olive.css?v=20261228e">
+<link rel="icon" type="image/svg+xml" href="assets/ph/white.svg">
+<style>
+body[data-page="exam"]{background:#F7F8EF;margin:0}
+.exam-wrap{width:min(680px,calc(100% - 28px));margin:0 auto;padding:16px 0 46px}
+.exam-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 14px}
+.exam-head .brand{display:flex;align-items:center;gap:9px;font-weight:900;color:#1C2413;text-decoration:none}
+.exam-head .brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid rgba(28,36,19,.12)}
+.exam-head .brand small{display:block;font-size:10px;font-weight:600;color:#5F6D4E}
+.exam-card{background:#fff;border:1px solid rgba(28,36,19,.1);border-radius:18px;padding:16px;box-shadow:0 22px 40px -34px rgba(20,26,14,.7)}
+.exam-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.exam-pill{font-size:11px;font-weight:900;color:#33501F;background:#E7EDB6;border-radius:999px;padding:4px 11px}
+.exam-count{font-size:11.5px;font-weight:800;color:#5F6D4E}
+.exam-bar{height:6px;border-radius:999px;background:#EDEFDF;overflow:hidden;margin-bottom:16px}
+.exam-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C6D122,#466732);transition:width .35s}
+.exam-q{font-size:16.5px;line-height:1.95;color:#1C2413;margin:0 0 6px;font-weight:800}
+.exam-sent{font-family:'Amiri',serif;font-size:22px;line-height:1.9;color:#33501F;margin:0 0 14px}
+.exam-opts{display:grid;gap:8px}
+.exam-opt{font:inherit;font-size:13.5px;font-weight:700;text-align:right;color:#1C2413;background:#F7F8EF;border:1px solid #E3E7D2;border-radius:12px;padding:12px 14px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.exam-opt:active{transform:scale(.995)}
+.exam-opt.ok{background:#E7EDB6;border-color:#8FA83A;color:#1C2413;font-weight:900}
+.exam-opt.no{background:#FBE9E2;border-color:#D88B70;color:#8C3A22}
+.exam-why{margin:12px 0 0;font-size:12.5px;line-height:1.95;color:#4A553D;background:#F7F8EF;border-radius:12px;padding:11px 13px;display:none}
+.exam-why.on{display:block}
+.exam-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.exam-next{font:inherit;font-size:13px;font-weight:900;color:#141A0E;background:#C6D122;border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+.exam-next[disabled]{opacity:.4;cursor:default}
+.exam-score{font-size:12px;font-weight:800;color:#5F6D4E}
+.exam-end{text-align:center;padding:6px 0 2px}
+.exam-end h1{font-size:clamp(24px,7vw,34px);margin:6px 0 8px}
+.exam-end p{color:#4A553D;font-size:13.5px;line-height:1.95;margin:0 0 14px}
+.exam-end b{font-size:42px;color:#466732;display:block;line-height:1.2}
+.exam-actions{display:grid;gap:8px;margin-top:6px}
+.exam-actions a,.exam-actions button{font:inherit;font-size:13.5px;font-weight:900;border-radius:12px;padding:12px;text-decoration:none;text-align:center;cursor:pointer;border:1px solid transparent}
+.exam-actions .primary{background:#C6D122;color:#141A0E}
+.exam-actions .ghost{background:#fff;border-color:#D9DFC6;color:#1C2413}
+.exam-review{margin-top:14px;text-align:right;font-size:12.5px;color:#4A553D;line-height:2}
+</style></head>
+<body data-page="exam">
+<div class="exam-wrap">
+  <div class="exam-head">
+    <a class="brand" href="index.html"><img src="assets/ph/white.svg" data-ph="assets/teacher-thumb-88.jpg" alt="" width="38" height="38"><span>بكر<small>امتحان تجريبي</small></span></a>
+    <a class="btn btn-ghost btn-sm" href="index.html">رجوع للمنصة</a>
+  </div>
+
+  <section class="exam-card" id="exam-card">
+    <div class="exam-top">
+      <span class="exam-pill">لغة عربية</span>
+      <span class="exam-count" id="exam-count">سؤال ١ من ٨</span>
+    </div>
+    <div class="exam-bar"><i id="exam-progress"></i></div>
+    <div id="exam-body"></div>
+    <p class="exam-why" id="exam-why"></p>
+    <div class="exam-foot">
+      <span class="exam-score" id="exam-score">صح ٠</span>
+      <button class="exam-next" id="exam-next" type="button" disabled>السؤال اللي بعده</button>
+    </div>
+  </section>
+</div>
+<script src="exam.js?v=1"></script>
+</body></html>

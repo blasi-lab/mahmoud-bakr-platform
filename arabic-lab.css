@@ -172,3 +172,5 @@ body[data-page="home"] .mrb-flip__row.on button{background:rgba(255,255,255,.1);
 body[data-page="home"] .mrb-flip__arrow{opacity:.35}
 body[data-page="home"] .mrb-flip__row.on .mrb-flip__arrow{opacity:1;color:#C6D122}
 body[data-page="home"] .mrb-flip__row.on{background:rgba(198,209,34,.10);border-color:rgba(198,209,34,.4)}
+body[data-page="home"] .mrb-cta{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px auto 0;max-width:520px;background:#C6D122;color:#141A0E;font-weight:900;font-size:13.5px;border-radius:14px;padding:14px 18px;text-decoration:none;box-shadow:0 18px 30px -22px rgba(198,209,34,.9)}
+body[data-page="home"] .mrb-cta:active{transform:translateY(1px)}
