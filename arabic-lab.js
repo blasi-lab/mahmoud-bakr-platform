@@ -91,8 +91,8 @@
   ];
 
   /* ---------- تشغيل: التابات ---------- */
-  var tabs = [].slice.call(root.querySelectorAll(".lab-tab"));
-  var panels = [].slice.call(root.querySelectorAll(".lab-panel"));
+  var tabs = [].slice.call(root.querySelectorAll(".mrb-tab"));
+  var panels = [].slice.call(root.querySelectorAll(".mrb-panel"));
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var key = tab.getAttribute("data-lab");
@@ -113,7 +113,7 @@
     SENTENCES.forEach(function (s, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "lab-pick" + (i === 0 ? " on" : "");
+      b.className = "mrb-pick" + (i === 0 ? " on" : "");
       b.textContent = s.label;
       b.addEventListener("click", function () {
         current = s;
@@ -125,25 +125,25 @@
 
     function renderSentence() {
       sentenceEl.innerHTML = "";
-      outEl.innerHTML = '<p class="lab-out__empty">دوس على أي كلمة في الجملة، وهتلاقي إعرابها وعلامة إعرابها هنا.</p>';
+      outEl.innerHTML = '<p class="mrb-out__empty">دوس على أي كلمة في الجملة، وهتلاقي إعرابها وعلامة إعرابها هنا.</p>';
       current.words.forEach(function (item) {
         var w = document.createElement("button");
         w.type = "button";
-        w.className = "lab-word";
+        w.className = "mrb-word";
         w.setAttribute("data-state", item.state);
         w.textContent = item.w;
         w.addEventListener("click", function () {
           [].slice.call(sentenceEl.children).forEach(function (c) { c.classList.remove("on"); });
           w.classList.add("on");
           outEl.innerHTML =
-            '<div class="lab-out__word"><b></b><span class="lab-badge"></span></div>' +
-            '<p class="lab-out__text"></p><p class="lab-out__note"></p>';
+            '<div class="mrb-out__word"><b></b><span class="mrb-badge"></span></div>' +
+            '<p class="mrb-out__text"></p><p class="mrb-out__note"></p>';
           outEl.querySelector("b").textContent = item.w;
-          var badge = outEl.querySelector(".lab-badge");
+          var badge = outEl.querySelector(".mrb-badge");
           badge.textContent = item.type;
           badge.setAttribute("data-state", item.state);
-          outEl.querySelector(".lab-out__text").textContent = item.text;
-          outEl.querySelector(".lab-out__note").textContent = current.note;
+          outEl.querySelector(".mrb-out__text").textContent = item.text;
+          outEl.querySelector(".mrb-out__note").textContent = current.note;
         });
         sentenceEl.appendChild(w);
       });
@@ -158,30 +158,30 @@
     var bout = bl.querySelector("[data-bl-out]");
     BALAGHA.forEach(function (b) {
       var line = document.createElement("p");
-      line.className = "lab-line";
+      line.className = "mrb-line";
       line.appendChild(document.createTextNode(b.before));
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "lab-spot";
+      btn.className = "mrb-spot";
       btn.textContent = b.spot;
       line.appendChild(btn);
       line.appendChild(document.createTextNode(b.after));
       btn.addEventListener("click", function () {
-        [].slice.call(list.querySelectorAll(".lab-spot")).forEach(function (s) { s.classList.remove("on"); });
+        [].slice.call(list.querySelectorAll(".mrb-spot")).forEach(function (s) { s.classList.remove("on"); });
         btn.classList.add("on");
         bout.innerHTML =
-          '<div class="lab-out__word"><b></b><span class="lab-badge"></span></div>' +
-          '<p class="lab-out__text"></p><p class="lab-out__note"></p>';
+          '<div class="mrb-out__word"><b></b><span class="mrb-badge"></span></div>' +
+          '<p class="mrb-out__text"></p><p class="mrb-out__note"></p>';
         bout.querySelector("b").textContent = b.spot;
-        var badge = bout.querySelector(".lab-badge");
+        var badge = bout.querySelector(".mrb-badge");
         badge.textContent = b.kind;
         badge.removeAttribute("data-state");
-        bout.querySelector(".lab-out__text").textContent = b.why;
-        bout.querySelector(".lab-out__note").textContent = b.effect;
+        bout.querySelector(".mrb-out__text").textContent = b.why;
+        bout.querySelector(".mrb-out__note").textContent = b.effect;
       });
       list.appendChild(line);
     });
-    bout.innerHTML = '<p class="lab-out__empty">دوس على الكلمة الملوّنة في أي سطر، تعرف نوع الصورة البلاغية وسرّ جمالها.</p>';
+    bout.innerHTML = '<p class="mrb-out__empty">دوس على الكلمة الملوّنة في أي سطر، تعرف نوع الصورة البلاغية وسرّ جمالها.</p>';
   }
 
   /* ---------- مفتاح التشكيل ---------- */
@@ -221,7 +221,7 @@
   if (qz) {
     var i = 0, score = 0, answered = false;
     var wordEl = qz.querySelector("[data-qz-word]");
-    var opts = [].slice.call(qz.querySelectorAll(".lab-opt"));
+    var opts = [].slice.call(qz.querySelectorAll(".mrb-opt"));
     var fb = qz.querySelector("[data-qz-fb]");
     var bar = qz.querySelector("[data-qz-bar]");
     var next = qz.querySelector("[data-qz-next]");

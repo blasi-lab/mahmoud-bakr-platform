@@ -1602,3 +1602,8 @@ body[data-page="home"] .books-note{display:flex;align-items:center;gap:8px;justi
   body[data-page="home"] .books-videos{gap:10px}
   body[data-page="home"] .books-grid{gap:10px}
 }
+
+/* ---------- أماكن الصور: مستطيل أبيض فاضي بمقاسه (بتستبدل بصور المستر) ---------- */
+body[data-page="home"] img[data-ph],
+body[data-page="home"] video[data-ph-video],
+img[data-ph], video[data-ph-video]{background:#fff;border:1px solid #E9EAE2;box-sizing:border-box}
