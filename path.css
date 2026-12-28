@@ -1,0 +1,22 @@
+/* ============================================================
+   path.css — «مسار التعلّم»: خمس محطات للمنهج، عربي من أولها
+   ============================================================ */
+body[data-page="home"] .path-section{position:relative;background:linear-gradient(180deg,#F7F8EF,#fff 40%,#F7F8EF)}
+body[data-page="home"] .path-list{position:relative;display:grid;gap:12px;margin:6px 0 0}
+body[data-page="home"] .path-list::before{content:"";position:absolute;top:14px;bottom:14px;right:21px;width:2px;background:repeating-linear-gradient(180deg,rgba(198,209,34,.65) 0 7px,transparent 7px 14px)}
+body[data-page="home"] .path-item{position:relative;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid rgba(28,36,19,.09);border-radius:16px;padding:14px 14px 14px 16px;box-shadow:0 16px 30px -26px rgba(20,26,14,.5)}
+body[data-page="home"] .path-item__num{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1C2413;color:#E7EDB6;font-weight:900;font-size:14px;font-family:'Cairo',sans-serif}
+body[data-page="home"] .path-item:nth-child(2) .path-item__num{background:#466732}
+body[data-page="home"] .path-item:nth-child(3) .path-item__num{background:#5C7A3B}
+body[data-page="home"] .path-item:nth-child(4) .path-item__num{background:#8A9B3F}
+body[data-page="home"] .path-item:nth-child(5) .path-item__num{background:#C6D122;color:#1C2413}
+body[data-page="home"] .path-item h3{margin:0 0 4px;font-size:16.5px;color:#1C2413}
+body[data-page="home"] .path-item p{margin:0;font-size:12.5px;line-height:1.9;color:#4A553D}
+body[data-page="home"] .path-item small{display:inline-block;margin-top:7px;font-size:11px;font-weight:800;color:#466732;background:#E7EDB6;border-radius:999px;padding:3px 10px}
+body[data-page="home"] .path-note{margin:16px 0 0;font-size:12.5px;line-height:1.9;color:#4A553D;text-align:center}
+@media(min-width:820px){
+  body[data-page="home"] .path-list{grid-template-columns:repeat(5,1fr);gap:10px}
+  body[data-page="home"] .path-list::before{top:21px;bottom:auto;right:6%;left:6%;height:2px;width:auto;background:repeating-linear-gradient(90deg,rgba(198,209,34,.65) 0 7px,transparent 7px 14px)}
+  body[data-page="home"] .path-item{grid-template-columns:1fr;justify-items:start;padding:16px 14px}
+  body[data-page="home"] .path-item__num{margin-bottom:6px}
+}

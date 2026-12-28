@@ -149,6 +149,30 @@
       });
     }
     renderSentence();
+
+    /* عرض تلقائي مرة واحدة: الجملة بتتعرّب لوحدها أول ما القسم يبان */
+    var played = false;
+    function autoPlay() {
+      if (played) return;
+      played = true;
+      var words = [].slice.call(sentenceEl.children);
+      var i = 0;
+      var tick = function () {
+        if (i >= words.length) return;
+        words[i].click();
+        i += 1;
+        if (i < words.length) setTimeout(tick, 1100);
+      };
+      setTimeout(tick, 600);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { autoPlay(); io.disconnect(); } });
+      }, { threshold: 0.35 });
+      io.observe(mu);
+    } else {
+      autoPlay();
+    }
   }
 
   /* ---------- كاشف البلاغة ---------- */
