@@ -5,7 +5,7 @@
 (function () {
   var URL = "https://demo.bakr.local";
   var KEY = "demo-anon";
-  var PENDING_GROUP_KEY = "sawy_pending_group";
+  var PENDING_GROUP_KEY = "bakr_pending_group";
 
   var panel = document.getElementById("login-panel");
   var form = document.getElementById("quick-login");

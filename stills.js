@@ -4,12 +4,12 @@
    - مفيش فيديو = الصورة الثابتة بتفضل زي ما هي.
    - اتصال بطيء أو Data Saver أو تقليل الحركة = الفيديو مش بيتحمّل أصلاً.
    - الفيديو بيقف لما التاب يخفى (توفير بطارية)، وبيرجع لما ترجع.
-   الملفات بتتحط في assets/stills/ وبس، والمفاتيح في window.SAWY_STILLS في index.html.
+   الملفات بتتحط في assets/stills/ وبس، والمفاتيح في window.BAKR_STILLS في index.html.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var cfg = window.SAWY_STILLS || {};
+  var cfg = window.BAKR_STILLS || {};
   var reduceMotion = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
     : false;

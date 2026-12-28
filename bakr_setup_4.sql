@@ -1,5 +1,5 @@
 -- الجزء ٤ من ٤ — الصلاحيات والإعدادات ودور المدرس
--- منصة الأستاذ محمد الصاوي — مشروع bjhwysnpljgivmkargws
+-- منصة الأستاذ محمود بكر — اللغة العربية
 -- شغّل الأجزاء بالترتيب ١ ثم ٢ ثم ٣ ثم ٤. كل جزء آمن لو شغّلته أكتر من مرة.
 
 -- تأكيد إن الجزء التالت اشتغل
@@ -63,10 +63,10 @@ grant insert, update, delete on public.site_content to authenticated;
 insert into public.site_content (key, value, kind, label) values
  ('hero_title_1','الأحياء أسهل','text','العنوان - السطر الأول'),
  ('hero_title_2','مما تتخيل','text','العنوان - السطر الذهبي'),
- ('hero_sub','مع أ. محمد الصاوي، افهم قبل ما تحفظ. شرح منظم، ملازم، امتحانات، ومتابعة مستمرة لمسنواتك خطوة بخطوة.','text','الوصف تحت العنوان'),
+ ('hero_sub','مع أ. محمود بكر، افهم قبل ما تحفظ. نحو وبلاغة وأدب وقراءة وتعبير، وملزمة وامتحان بعد كل فكرة.','text','الوصف تحت العنوان'),
  ('hero_cta','ابدأ رحلتك','text','نص زر البداية'),
  ('hero_video','','media','فيديو الهيرو (اختياري)'),
- ('hero_poster','assets/sawy-1.jpg','image','صورة الهيرو')
+ ('hero_poster','assets/ph/white.svg','image','صورة الهيرو')
 on conflict (key) do nothing;
 
 update public.profiles
@@ -88,7 +88,7 @@ grant execute on function public.wipe_demo_data() to service_role;
 insert into public.settings (key, value) values
   ('stages', 'أولى ثانوي - العلوم المتكاملة|تانية ثانوي - الأحياء|تالتة ثانوي - الأحياء'),
   ('currency', 'ج.م'),
-  ('brand', 'أ. محمد الصاوي'),
+  ('brand', 'أ. محمود بكر'),
   ('tagline', 'الأحياء أسهل مما تتخيل')
 on conflict (key) do nothing;
 

@@ -3,8 +3,8 @@
    القاعدة: مفيش صفحة ولا ستايل قديم بعد أي نشر.
    كل الطلبات بتروح للنت الأول، والكاش بديل بس لما النت يقطع.
    ============================================================ */
-const VERSION = "20261228z";
-const CACHE = "sawy-shell-" + VERSION;
+const VERSION = "20261228r1";
+const CACHE = "bakr-shell-" + VERSION;
 
 /* القشرة: كل صفحة، كل ستايل، كل سكربت، أيقونات التثبيت، وموديلات مختبر اللغة العربية.
    لو ملف منهم مش موجود، التثبيت بيكمل والباقي بيتخزن. */
@@ -26,21 +26,20 @@ const SHELL = [
   "./student-dash.js",
   "./app.js",
   "./reset-password.html",
-  "./credits.html",
   "./lesson.html",
   "./stills.js",
+  "./exam.html",
+  "./exam.js",
+  "./arabic-lab.css",
+  "./arabic-lab.js",
+  "./path.css",
   "./assets/site-auth.js",
+  "./assets/demo-backend.js",
+  "./assets/ph/white.svg",
   "./manifest.webmanifest",
-  "./assets/logo-192.png",
-  "./assets/logo-512.png",
-  "./assets/logo-180.png",
-  "./assets/logo-maskable-512.png",
-  "./assets/logo-tile.svg",
-  "./assets/favicon-48.png",
-  "./bio/bio.css",
-  "./bio/svg-cell.svg",
-  "./bio/svg-dna.svg",
-  "./bio/svg-heart.svg"
+  "./assets/ph/white-192.png",
+  "./assets/ph/white-512.png",
+  "./assets/ph/white-180.png"
 ];
 
 self.addEventListener("install", (e) => {

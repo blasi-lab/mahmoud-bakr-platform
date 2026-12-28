@@ -5,16 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 /* الوضع الليلي: بنحدد الثيم قبل أول رسم للصفحة علشان مفيش وميض */
-(function(){try{var t=localStorage.getItem("sawy-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+(function(){try{var t=localStorage.getItem("bakr-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 </script>
 <meta name="description" content="بكر - منصة أ. محمود بكر لللغة عربية. اللغة العربية اللي بتشوفها… مش اللي بتحفظها: رسم قبل الكلام، ملزمة لكل حصة، امتحان بعد كل فكرة، ومتابعة أسبوعية لمستواك خطوة بخطوة.">
 <meta name="theme-color" content="#466732">
 <meta property="og:title" content="بكر | أ. محمود بكر - اللغة العربية أسهل مما تتخيل">
 <meta property="og:description" content="نبدأ من الصورة. منصة اللغة العربية ولغة عربية مع أ. محمود بكر.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://blasi-lab.github.io/elsawy-platform/">
+<meta property="og:url" content="https://blasi-lab.github.io/mahmoud-bakr-platform/">
+<meta property="og:site_name" content="بكر">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://blasi-lab.github.io/mahmoud-bakr-platform/assets/og-bakr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="بكر — منصة أ. محمود بكر للغة العربية">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://blasi-lab.github.io/elsawy-platform/og-1200x630.png">
+<meta name="twitter:image" content="https://blasi-lab.github.io/mahmoud-bakr-platform/assets/og-bakr.png">
 <meta name="twitter:title" content="بكر | أ. محمود بكر - اللغة العربية أسهل مما تتخيل">
 <meta name="twitter:description" content="نبدأ من الصورة. منصة اللغة العربية ولغة عربية مع أ. محمود بكر.">
 <title>بكر | أ. محمود بكر - اللغة العربية أسهل مما تتخيل</title>
@@ -192,7 +198,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <span class="splash__sub">اللغة العربية مش حفظ… دي لغة بتفهمها</span>
   </div>
 </div>
-<script>try{if(sessionStorage.getItem("sawy-splash")){document.getElementById("splash").className="splash is-off";}else{sessionStorage.setItem("sawy-splash","1");}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("bakr-splash")){document.getElementById("splash").className="splash is-off";}else{sessionStorage.setItem("bakr-splash","1");}}catch(e){}</script>
 <script>document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("anim-paused",document.hidden);});</script>
 
 
@@ -251,8 +257,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
   <div class="living-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="container hero-stage-wrap">
     <div class="hero-stage" id="hero-stage" hidden>
-      <img class="hero-stage__poster" alt="موديل القلب ثلاثي الأبعاد" decoding="async">
-      <iframe class="hero-stage__embed" title="موديل القلب ثلاثي الأبعاد — Sketchfab" data-src="https://sketchfab.com/models/3f8072336ce94d18b3d0d055a1ece089/embed?autostart=1&amp;autospin=0&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_stop=0&amp;ui_controls=1&amp;ui_annotations=0" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+      <img class="hero-stage__poster" alt="" decoding="async">
       <video class="hero-stage__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     </div>
   </div>
@@ -748,10 +753,10 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         <span class="divider" aria-hidden="true"></span>
       </div>
       <div class="books-grid" data-reveal>
-        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-1.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — القلب والرئتين" width="900" height="625" loading="lazy" decoding="async"></span></figure>
-        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-2.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — القلب والرئتين" width="720" height="900" loading="lazy" decoding="async"></span></figure>
-        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-3.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — الخلية و DNA" width="720" height="900" loading="lazy" decoding="async"></span></figure>
-        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-4.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — الجمجمة والكبسولة" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-1.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — النحو الميسّر" width="900" height="625" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-2.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — البلاغة الواضحة" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-3.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — الإعراب المفصّل" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img data-ph="assets/books/cover-4.jpg" src="assets/ph/white.svg" alt="غلاف كتاب — ملزمة الأدب والقراءة" width="720" height="900" loading="lazy" decoding="async"></span></figure>
       </div>
       <div class="books-videos" data-reveal>
         <figure class="book-video"><video playsinline muted loop preload="none" aria-label="فيديو الكتاب الأول" data-ph-video="assets/books/v-1.mp4" poster="assets/ph/white.svg"></video></figure>
@@ -924,7 +929,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
 /* صور وحركة الافتتاحية: مكان واحد بس. سيب القيمة فاضية = العنصر مخفي ومفيش فراغ.
    heroPoster / bioPoster : صورة ثابتة (webp) بتظهر أول حاجة.
    heroVideo / bioVideo   : نفس المقاس، بتبدل مكان الصورة لما تكون موجودة ومسموح تشتغل. */
-window.SAWY_STILLS = {
+window.BAKR_STILLS = {
   heroPoster: "assets/3d/heart-poster-720.jpg",
   heroPoster2x: "",
   heroVideo: "",
@@ -946,7 +951,7 @@ window.SAWY_STILLS = {
     var box = document.getElementById('install-prompt');
     if (!box) return;
     var yes = document.getElementById('install-yes'), no = document.getElementById('install-no'), evt = null;
-    var KEY = 'sawy_install_dismissed';
+    var KEY = 'bakr_install_dismissed';
     function dismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault(); evt = e;
@@ -986,7 +991,7 @@ window.SAWY_STILLS = {
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("sawy-theme", next); } catch (e) {}
+      try { localStorage.setItem("bakr-theme", next); } catch (e) {}
       sync();
     });
   })();

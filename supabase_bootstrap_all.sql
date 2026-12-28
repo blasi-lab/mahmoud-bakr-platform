@@ -80,7 +80,7 @@ create policy "teacher awards points" on public.student_points for insert to aut
 
 -- ===== supabase_permissions.sql =====
 -- ============================================================
--- أ. محمد الصاوي - صلاحيات التعديل النهائية
+-- أ. محمود بكر - صلاحيات التعديل النهائية
 -- المدرس: تحكم كامل في كل حاجة + إدارة حسابات السكرتارية.
 -- السكرتارية: تعديل البيانات اليومية بس، من غير تغيير أدوار أو حذف حساب المدرس.
 -- شغّل الملف ده بعد supabase_editing.sql.
@@ -174,7 +174,7 @@ select policyname, cmd from pg_policies where schemaname='public' and tablename 
 
 -- ===== supabase_parents.sql =====
 -- ============================================================
--- أ. محمد الصاوي - دور ولي الأمر وربطه بالطالب
+-- أ. محمود بكر - دور ولي الأمر وربطه بالطالب
 -- شغّل الملف ده مرة واحدة في SQL Editor بعد supabase_secretary_final.sql.
 -- آمن لو شغّلته أكتر من مرة.
 -- ============================================================
@@ -310,7 +310,7 @@ select role, count(*) as accounts from public.profiles group by role order by ro
 
 -- ===== supabase_staff.sql =====
 -- ============================================================
--- أ. محمد الصاوي - حضور وانصراف السكرتارية + البونص الشهري
+-- أ. محمود بكر - حضور وانصراف السكرتارية + البونص الشهري
 -- شغّل الملف ده بعد supabase_permissions.sql.
 -- ============================================================
 
@@ -643,10 +643,10 @@ create trigger audit_site_content after insert or update or delete on public.sit
 insert into public.site_content (key, value, kind, label) values
  ('hero_title_1','الأحياء أسهل','text','العنوان - السطر الأول'),
  ('hero_title_2','مما تتخيل','text','العنوان - السطر الذهبي'),
- ('hero_sub','مع أ. محمد الصاوي، افهم قبل ما تحفظ. شرح منظم، ملازم، امتحانات، ومتابعة مستمرة لمسنواتك خطوة بخطوة.','text','الوصف تحت العنوان'),
+ ('hero_sub','مع أ. محمود بكر، افهم قبل ما تحفظ. نحو وبلاغة وأدب وقراءة وتعبير، وملزمة وامتحان بعد كل فكرة.','text','الوصف تحت العنوان'),
  ('hero_cta','ابدأ رحلتك','text','نص زر البداية'),
  ('hero_video','','media','فيديو الهيرو (اختياري)'),
- ('hero_poster','assets/sawy-1.jpg','image','صورة الهيرو')
+ ('hero_poster','assets/ph/white.svg','image','صورة الهيرو')
 on conflict (key) do nothing;
 
 insert into storage.buckets (id, name, public) values ('site','site',true) on conflict (id) do nothing;
@@ -670,7 +670,7 @@ select (select count(*) from public.site_content) as keys, (select count(*) from
 
 -- ===== supabase_qr.sql =====
 -- ============================================================
--- أ. محمد الصاوي - كود ثابت لكل طالب + تسجيل الحضور بالباركود
+-- أ. محمود بكر - كود ثابت لكل طالب + تسجيل الحضور بالباركود
 -- شغّل الملف ده بعد supabase_staff.sql.
 -- ============================================================
 
@@ -757,7 +757,7 @@ select count(*) as accounts, count(distinct qr_code) as codes from public.profil
 
 -- ===== supabase_editing.sql =====
 -- ============================================================
--- أ. محمد الصاوي - التعديل من الواجهة + البيانات التجريبية
+-- أ. محمود بكر - التعديل من الواجهة + البيانات التجريبية
 -- شغّل الملف ده مرة واحدة في SQL Editor بعد supabase_parents.sql.
 -- آمن لو شغّلته أكتر من مرة.
 -- ============================================================
@@ -849,7 +849,7 @@ from public.profiles group by role order by role;
 
 -- ===== supabase_audit_settings.sql =====
 -- ============================================================
--- أ. محمد الصاوي - إعدادات قابلة للتعديل + سجل التغييرات
+-- أ. محمود بكر - إعدادات قابلة للتعديل + سجل التغييرات
 -- شغّل الملف ده بعد supabase_qr.sql.
 -- ============================================================
 
@@ -863,7 +863,7 @@ create table if not exists public.settings (
 insert into public.settings (key, value) values
   ('stages', 'أولى ثانوي - العلوم المتكاملة|تانية ثانوي - الأحياء|تالتة ثانوي - الأحياء'),
   ('currency', 'ج.م'),
-  ('brand', 'أ. محمد الصاوي'),
+  ('brand', 'أ. محمود بكر'),
   ('tagline', 'الأحياء أسهل مما تتخيل')
 on conflict (key) do nothing;
 

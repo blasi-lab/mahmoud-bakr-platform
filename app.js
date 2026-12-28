@@ -104,7 +104,7 @@ const ROLE_TABS = {
   parent:    [{ role: "parent",    label: "ولي أمر",  page: "parent.html" }]
 };
 const ROLE_LABEL = { teacher: "مدرس", secretary: "سكرتارية", student: "طالب", parent: "ولي أمر" };
-const PENDING_GROUP_KEY = "sawy_pending_group";
+const PENDING_GROUP_KEY = "bakr_pending_group";
 
 function toast(msg) { const el = $("#toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 3200); }
 function message(id, msg, error = true) { const el = $(id); if (el) { el.textContent = msg; el.style.color = error ? "#33501F" : "#10140C"; } }
@@ -1059,7 +1059,7 @@ async function initStaff(p, role) {
     const msg = "أهلاً " + name + "، دي بيانات الدخول بتاعتك على منصة أ. محمود بكر:\n"
       + "البريد: " + email + "\n"
       + "كلمة المرور: " + pass + "\n"
-      + "ادخل من هنا: https://blasi-lab.github.io/elsawy-platform/login.html";
+      + "ادخل من هنا: https://blasi-lab.github.io/mahmoud-bakr-platform/login.html";
     const phone = waPhone(person.phone || "");
     if (wa) {
       if (phone) {
@@ -1995,7 +1995,7 @@ function attLabel(status) {
 /* ---------- جسر الوضع الليلي: الشل -> اللوحات ----------
    اللوحات بتتفتح في iframe، و data-theme مش بتتوارث للفريم. فبنمرّر السمة في
    لينك الفريم (?theme=dark)، وبنبعت postMessage لو السمة اتغيّرت والفريم مفتوح. */
-const THEME_KEY = "sawy-theme";
+const THEME_KEY = "bakr-theme";
 function readThemeParam() {
   const t = new URLSearchParams(location.search).get("theme");
   return t === "dark" || t === "light" ? t : "";

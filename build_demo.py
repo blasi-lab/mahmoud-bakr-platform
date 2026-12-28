@@ -331,10 +331,10 @@ for role in ROLES:
 
 jump = ''.join(f'<a href="#ui-{r["key"]}">{esc(r["title"])}</a>' for r in ROLES)
 
-covers = [('cover-1.jpg','غلاف كتاب — الإعراب والرئتين','900','625'),
-          ('cover-2.jpg','غلاف كتاب — الإعراب والرئتين','720','900'),
-          ('cover-3.jpg','غلاف كتاب — البلاغة و DNA','720','900'),
-          ('cover-4.jpg','غلاف كتاب — الجمجمة والكبسولة','720','900')]
+covers = [('cover-1.jpg','غلاف كتاب — النحو الميسّر','900','625'),
+          ('cover-2.jpg','غلاف كتاب — البلاغة الواضحة','720','900'),
+          ('cover-3.jpg','غلاف كتاب — الإعراب المفصّل','720','900'),
+          ('cover-4.jpg','غلاف كتاب — ملزمة الأدب والقراءة','720','900')]
 books_html = '<div class="demo-books">' + ''.join(
     f'<figure><span class="box"><img src="assets/books/{f}" alt="{esc(a)}" width="{w}" height="{h}" loading="lazy"></span></figure>'
     for f, a, w, h in covers) + '</div>'

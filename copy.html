@@ -54,18 +54,18 @@
 <script>
 (function () {
   var TITLES = {
-    "iuxyx_setup_1.sql": "الجزء ١ من ٤ — الجداول والواجهات",
-    "iuxyx_setup_2.sql": "الجزء ٢ من ٤ — الدوال والمشغلات",
-    "iuxyx_setup_3.sql": "الجزء ٣ من ٤ — سياسات الصلاحيات",
-    "iuxyx_setup_4.sql": "الجزء ٤ من ٤ — الصلاحيات والإعدادات ودور المدرس",
+    "bakr_setup_1.sql": "الجزء ١ من ٤ — الجداول والواجهات",
+    "bakr_setup_2.sql": "الجزء ٢ من ٤ — الدوال والمشغلات",
+    "bakr_setup_3.sql": "الجزء ٣ من ٤ — سياسات الصلاحيات",
+    "bakr_setup_4.sql": "الجزء ٤ من ٤ — الصلاحيات والإعدادات ودور المدرس",
     "supabase_bootstrap_all.sql": "ملف إعداد منصة الأستاذ محمود بكر",
-    "elsawy_setup_1.sql": "الجزء ١ من ٤ — الجداول والواجهات",
-    "elsawy_setup_2.sql": "الجزء ٢ من ٤ — الدوال والمشغلات",
-    "elsawy_setup_3.sql": "الجزء ٣ من ٤ — سياسات الصلاحيات",
-    "elsawy_setup_4.sql": "الجزء ٤ من ٤ — الصلاحيات والإعدادات"
+    "bakr_setup_1.sql": "الجزء ١ من ٤ — الجداول والواجهات",
+    "bakr_setup_2.sql": "الجزء ٢ من ٤ — الدوال والمشغلات",
+    "bakr_setup_3.sql": "الجزء ٣ من ٤ — سياسات الصلاحيات",
+    "bakr_setup_4.sql": "الجزء ٤ من ٤ — الصلاحيات والإعدادات"
   };
-  var SERIES = ["iuxyx_setup_1.sql", "iuxyx_setup_2.sql", "iuxyx_setup_3.sql", "iuxyx_setup_4.sql"];
-  var FALLBACK = ["iuxyx_setup_1.sql", "supabase_bootstrap_all.sql"];
+  var SERIES = ["bakr_setup_1.sql", "bakr_setup_2.sql", "bakr_setup_3.sql", "bakr_setup_4.sql"];
+  var FALLBACK = ["bakr_setup_1.sql", "supabase_bootstrap_all.sql"];
 
   var qs = new URLSearchParams(location.search);
   var want = qs.get("file");
@@ -107,7 +107,7 @@
         titleEl.textContent = TITLES[name] || "انسخ ملف الإعداد";
         document.title = TITLES[name] || "انسخ ملف الإعداد";
         raw.href = name;
-        var mm = name.match(/^(iuxyx|elsawy)_setup_\d\.sql$/);
+        var mm = name.match(/^bakr_setup_\d\.sql$/);
         if (mm) { nav(name, mm[1]); } else { navEl.innerHTML = ""; }
         btn.disabled = false;
         setStatus("الملف جاهز. اضغط الزرار.", "");
