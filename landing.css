@@ -550,7 +550,7 @@ body[data-page="home"] .hero::after,
 body[data-page="home"] .why-section::before,
 body[data-page="home"] .cta-section::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   background-size:140px 140px;
 }
 body[data-page="home"] .why-section::before{opacity:.07}
@@ -600,7 +600,7 @@ body[data-page="home"] .why-section::before{opacity:.07}
 }
 
 /* ==========================================================================
-   خلفية اللغة العربية: لولب DNA، موجة، ورقة، خطوط مجال، شبكة محاور ورموز.
+   خلفية عربية: كلمات نحوية (مبتدأ، خبر، فاعل، مفعول) في شبكة هادية.
    كلها تكستشر هادي ورا المحتوى — مش عناصر جديدة في HTML.
    الأسود والكحلي والذهبي: الأسود للبنود الأغمق، والذهبي للتفاصيل.
    ========================================================================== */
@@ -616,18 +616,18 @@ body[data-page="home"] .amb i{
 }
 body[data-page="home"] .section > .container{position:relative;z-index:1}
 
-/* 1: لولب DNA (كحلي على الفاتح) */
+/* 1: شبكة الكلمات النحوية (كحلي على الفاتح) */
 body[data-page="home"] .amb i:nth-child(1){
   width:min(780px,96vw);height:min(390px,48vw);
   inset-inline-start:-150px;top:-70px;opacity:.30;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' fill='none' stroke='%2314503a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M24 150C84 46 144 46 204 150S324 254 384 150S504 46 564 150'/%3E%3Cpath d='M24 150C84 254 144 254 204 150S324 46 384 150S504 254 564 150'/%3E%3Cpath d='M74 96v108M124 74v152M174 96v108M224 150v0M274 96v108M324 74v152M374 96v108M424 150v0M474 96v108M524 74v152' stroke-opacity='.45'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   animation:ambDrift 54s ease-in-out infinite;
 }
 /* 2: خط موجة هادي (ذهبي) */
 body[data-page="home"] .amb i:nth-child(2){
   width:min(620px,80vw);height:min(220px,30vw);
   inset-inline-end:-120px;bottom:-40px;opacity:.34;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 140' fill='none' stroke='%23c05a33' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 70C34 8 64 8 94 70S154 132 184 70S244 8 274 70S334 132 364 70S424 8 454 70'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   animation:ambDrift 66s ease-in-out infinite reverse;
 }
 /* 3: شبكة محاور (خطوط رفيعة جدًا) */
@@ -648,13 +648,13 @@ body[data-page="home"] .amb i:nth-child(3){
 /* 4: ورقة + خطوط مجال */
 body[data-page="home"] .amb::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none' stroke='%23c05a33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M110 16C46 56 46 150 110 204C174 150 174 56 110 16Z'/%3E%3Cpath d='M110 30V196'/%3E%3Cpath d='M110 76L72 58M110 76l38-18M110 118l-44-20M110 118l44-20M110 160l-34-16M110 160l34-16' stroke-opacity='.6'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   background-repeat:no-repeat;background-position:left 12% bottom 18%;background-size:min(230px,26vw);
 }
 /* 5: رموز لغة عربية + غسلة دافية */
 body[data-page="home"] .amb::after{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='%23c05a33' font-family='Georgia,serif'%3E%3Ctext x='8' y='96' font-size='88'%3EA%3C/text%3E%3Ctext x='186' y='78' font-size='52'%3ET%3C/text%3E%3Ctext x='24' y='176' font-size='34'%3EG %C2%B7 C%3C/text%3E%3Ctext x='168' y='232' font-size='30'%3EG%3C/text%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   background-repeat:no-repeat;background-position:left 4% top 34%;background-size:min(230px,26vw);
 }
 /* التبديل بين الأقسام */
@@ -672,9 +672,9 @@ body[data-page="home"] .section:nth-of-type(even) .amb::after{background-positio
 /* ---------- البنود الغامقة: أسود + ذهبي ---------- */
 body[data-page="home"] .why-section{
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' fill='none' stroke='%23d98a5c' stroke-opacity='.5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M24 150C84 46 144 46 204 150S324 254 384 150S504 46 564 150'/%3E%3Cpath d='M24 150C84 254 144 254 204 150S324 46 384 150S504 254 564 150'/%3E%3Cpath d='M74 96v108M124 74v152M174 96v108M224 150v0M274 96v108M324 74v152M374 96v108M424 150v0M474 96v108M524 74v152' stroke-opacity='.45'/%3E%3C/svg%3E") no-repeat right -80px top -110px / min(720px,66%) auto,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 140' fill='none' stroke='%23d98a5c' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 70C34 8 64 8 94 70S154 132 184 70S244 8 274 70S334 132 364 70S424 8 454 70'/%3E%3C/svg%3E") no-repeat left -40px bottom 24px / min(520px,52%) auto,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='%23d98a5c' font-family='Georgia,serif'%3E%3Ctext x='8' y='96' font-size='88'%3EA%3C/text%3E%3Ctext x='186' y='78' font-size='52'%3ET%3C/text%3E%3Ctext x='24' y='176' font-size='34'%3EG %C2%B7 C%3C/text%3E%3C/text%3E%3C/svg%3E") no-repeat left 6% top 14% / 190px auto,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E") no-repeat right -80px top -110px / min(720px,66%) auto,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E") no-repeat left -40px bottom 24px / min(520px,52%) auto,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E") no-repeat left 6% top 14% / 190px auto,
     radial-gradient(760px 420px at 12% 8%,rgba(198,209,34,.13),transparent 66%),
     linear-gradient(160deg,#141A0E 0%,#141A0E 58%,#141A0E 100%);
   opacity:1;
@@ -685,8 +685,8 @@ body[data-page="home"] .why-section::after{
 }
 body[data-page="home"] .cta-section{
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' fill='none' stroke='%23d98a5c' stroke-opacity='.5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M24 150C84 46 144 46 204 150S324 254 384 150S504 46 564 150'/%3E%3Cpath d='M24 150C84 254 144 254 204 150S324 46 384 150S504 254 564 150'/%3E%3Cpath d='M74 96v108M124 74v152M174 96v108M224 150v0M274 96v108M324 74v152M374 96v108M424 150v0M474 96v108M524 74v152' stroke-opacity='.45'/%3E%3C/svg%3E") no-repeat left -50px bottom -40px / min(620px,58%) auto,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none' stroke='%23d98a5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M110 16C46 56 46 150 110 204C174 150 174 56 110 16Z'/%3E%3Cpath d='M110 30V196'/%3E%3Cpath d='M110 76L72 58M110 76l38-18M110 118l-44-20M110 118l44-20M110 160l-34-16M110 160l34-16' stroke-opacity='.6'/%3E%3C/svg%3E") no-repeat right 8% top 18% / 130px auto,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E") no-repeat left -50px bottom -40px / min(620px,58%) auto,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E") no-repeat right 8% top 18% / 130px auto,
     radial-gradient(600px 320px at 88% 0%,rgba(198,209,34,.22),transparent 66%),
     linear-gradient(150deg,#141A0E,#141A0E 62%,#141A0E);
 }
@@ -724,15 +724,15 @@ body[data-page="home"] .stage-card{
   background-image:none;
 }
 body[data-page="home"] .stage-card:nth-child(1){
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c05a33' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='4.2'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='4.2' transform='rotate(60 12 12)'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='4.2' transform='rotate(120 12 12)'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   background-repeat:no-repeat;background-size:22px;background-position:left 22px top 22px;
 }
 body[data-page="home"] .stage-card:nth-child(2){
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c05a33' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 19h17'/%3E%3Cpath d='M5 19l9-11'/%3E%3Cpath d='M10.5 8H14v3.5'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   background-repeat:no-repeat;background-size:22px;background-position:left 22px top 22px;
 }
 body[data-page="home"] .stage-card:nth-child(3){
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c05a33' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12c2.6-5 5.2-5 7.8 0s5.2 5 7.8 0'/%3E%3Cpath d='M3 17c2.6-5 5.2-5 7.8 0s5.2 5 7.8 0' opacity='.45'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   background-repeat:no-repeat;background-size:22px;background-position:left 22px top 22px;
 }
 @media(max-width:560px){
@@ -757,13 +757,13 @@ body[data-page="home"] .stage-card:nth-child(3){
     background-repeat:no-repeat;background-position:center;background-size:contain;
   }
   body[data-page="home"] .flow li:nth-child(1)::after{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6e2cc' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17.5h6'/%3E%3Cpath d='M10 20.5h4'/%3E%3Cpath d='M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5v.5h5v-.5c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 3.5z'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   }
   body[data-page="home"] .flow li:nth-child(2)::after{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6e2cc' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='4'/%3E%3Cpath d='M8 9h8M8 15h8M12 9v6'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   }
   body[data-page="home"] .flow li:nth-child(3)::after{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6e2cc' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 4.5l4 4L9 19H5v-4z'/%3E%3Cpath d='M13 7l4 4'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   }
 }
 
@@ -1291,7 +1291,7 @@ body[data-page="home"] .brand-anim::before{
 }
 @keyframes physGrid{from{transform:translate3d(0,0,0)}to{transform:translate3d(-140px,-140px,0)}}
 body[data-page="home"] .brand-anim::after{
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='420'%20height='420'%3E%3Cg%20fill='%23c05a33'%20fill-opacity='.10'%20font-family='Georgia,serif'%20font-size='21'%3E%3Ctext%20x='28'%20y='72'%3EA%20T%20G%20C%3C/text%3E%3Ctext%20x='232'%20y='214'%3EDNA%20%3E%20RNA%3C/text%3E%3Ctext%20x='66'%20y='344'%3E%D8%AE%D9%84%D9%8A%D8%A9%3C/text%3E%3C/g%3E%3Ccircle%20cx='210'%20cy='210'%20r='152'%20fill='none'%20stroke='%23c05a33'%20stroke-opacity='.09'%20stroke-dasharray='3%2012'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
   background-size:420px 420px;
   animation:physEqs 140s linear infinite;
 }
@@ -1307,7 +1307,7 @@ html[data-theme="dark"] body[data-page="home"] .brand-anim::before{
     radial-gradient(circle,rgba(231,237,182,.22) 2.8px,transparent 3.6px);
 }
 html[data-theme="dark"] body[data-page="home"] .brand-anim::after{
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='420'%20height='420'%3E%3Cg%20fill='%23f6e2cc'%20fill-opacity='.12'%20font-family='Georgia,serif'%20font-size='21'%3E%3Ctext%20x='28'%20y='72'%3EA%20T%20G%20C%3C/text%3E%3Ctext%20x='232'%20y='214'%3EDNA%20%3E%20RNA%3C/text%3E%3Ctext%20x='66'%20y='344'%3E%D8%AE%D9%84%D9%8A%D8%A9%3C/text%3E%3C/g%3E%3Ccircle%20cx='210'%20cy='210'%20r='152'%20fill='none'%20stroke='%23f6e2cc'%20stroke-opacity='.10'%20stroke-dasharray='3%2012'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cg%20fill%3D%27%23c05a33%27%20fill-opacity%3D%27.10%27%20font-family%3D%27Amiri%2CGeorgia%2Cserif%27%20font-size%3D%2722%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27120%27%20y%3D%2786%27%3E%D9%85%D8%A8%D8%AA%D8%AF%D8%A3%3C%2Ftext%3E%3Ctext%20x%3D%27300%27%20y%3D%27170%27%3E%D8%AE%D8%A8%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27262%27%3E%D9%81%D8%A7%D8%B9%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%27296%27%20y%3D%27344%27%3E%D9%85%D9%81%D8%B9%D9%88%D9%84%3C%2Ftext%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27210%27%20r%3D%27152%27%20fill%3D%27none%27%20stroke%3D%27%23c05a33%27%20stroke-opacity%3D%27.10%27%20stroke-dasharray%3D%273%2012%27%2F%3E%3C%2Fsvg%3E");
 }
 @media (prefers-reduced-motion:reduce){
   body[data-page="home"] .brand-anim::before,
